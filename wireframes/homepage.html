@@ -303,7 +303,49 @@
         </div>
 
         <span class="nav-link" style="cursor:default;">AI Agents ▾</span>
-        <span class="nav-link" style="cursor:default;">Industries ▾</span>
+        <div class="nav-item" style="position:relative;">
+          <span class="nav-link" style="cursor:pointer;">Industries ▾</span>
+          <div class="dropdown" style="min-width:320px;">
+            <div style="display:grid; grid-template-columns:1fr; gap:4px;">
+              <p style="font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#aaa; margin-bottom:8px;">Industries</p>
+              <a href="media-advertising.html" style="display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:7px; text-decoration:none; color:#333;" onmouseover="this.style.background='#f4f6ff'" onmouseout="this.style.background='none'">
+                <span style="font-size:18px;">📺</span>
+                <span>
+                  <div style="font-size:13px; font-weight:600;">Media &amp; Advertising</div>
+                  <div style="font-size:11px; color:#888;">Campaign analytics, attribution, MMM</div>
+                </span>
+              </a>
+              <a href="healthcare.html" style="display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:7px; text-decoration:none; color:#333;" onmouseover="this.style.background='#f4f6ff'" onmouseout="this.style.background='none'">
+                <span style="font-size:18px;">🏥</span>
+                <span>
+                  <div style="font-size:13px; font-weight:600;">Healthcare &amp; Life Sciences</div>
+                  <div style="font-size:11px; color:#888;">Compliance, pharma analytics, patient journey</div>
+                </span>
+              </a>
+              <a href="retail-ecommerce.html" style="display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:7px; text-decoration:none; color:#333;" onmouseover="this.style.background='#f4f6ff'" onmouseout="this.style.background='none'">
+                <span style="font-size:18px;">🛍️</span>
+                <span>
+                  <div style="font-size:13px; font-weight:600;">Retail &amp; Ecommerce</div>
+                  <div style="font-size:11px; color:#888;">Customer 360, personalisation, loyalty</div>
+                </span>
+              </a>
+              <a href="financial-services.html" style="display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:7px; text-decoration:none; color:#333;" onmouseover="this.style.background='#f4f6ff'" onmouseout="this.style.background='none'">
+                <span style="font-size:18px;">🏦</span>
+                <span>
+                  <div style="font-size:13px; font-weight:600;">Financial Services</div>
+                  <div style="font-size:11px; color:#888;">Risk analytics, client 360, regulatory reporting</div>
+                </span>
+              </a>
+              <a href="auto-dealership.html" style="display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:7px; text-decoration:none; color:#333;" onmouseover="this.style.background='#f4f6ff'" onmouseout="this.style.background='none'">
+                <span style="font-size:18px;">🚗</span>
+                <span>
+                  <div style="font-size:13px; font-weight:600;">Auto Dealership</div>
+                  <div style="font-size:11px; color:#888;">Lead scoring, inventory analytics, service retention</div>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
         <span class="nav-link" style="cursor:default;">Case Studies</span>
         <span class="nav-link" style="cursor:default;">Resources ▾</span>
         <a href="about.html" class="nav-link">About</a>
@@ -637,45 +679,55 @@
 
     <div class="grid-5">
 
-      <div class="card" style="text-align:center; cursor:pointer;">
-        <div style="font-size:40px; margin-bottom:12px;">📺</div>
-        <h4 class="t-h4 mb-8">Media &amp; Advertising</h4>
-        <p class="t-xs text-muted">Campaign analytics, dashboard intelligence, audience measurement</p>
-        <div class="divider" style="margin:16px 0;"></div>
-        <span class="badge badge-blue">Campaign Ops</span>
-      </div>
+      <a href="media-advertising.html" style="text-decoration:none; color:inherit;">
+        <div class="card" style="text-align:center; cursor:pointer;">
+          <div style="font-size:40px; margin-bottom:12px;">📺</div>
+          <h4 class="t-h4 mb-8">Media &amp; Advertising</h4>
+          <p class="t-xs text-muted">Campaign analytics, dashboard intelligence, audience measurement</p>
+          <div class="divider" style="margin:16px 0;"></div>
+          <span class="badge badge-blue">Campaign Ops</span>
+        </div>
+      </a>
 
-      <div class="card" style="text-align:center; cursor:pointer;">
-        <div style="font-size:40px; margin-bottom:12px;">🏥</div>
-        <h4 class="t-h4 mb-8">Healthcare &amp; Life Sciences</h4>
-        <p class="t-xs text-muted">Data operations, compliance, pharma analytics, patient journey</p>
-        <div class="divider" style="margin:16px 0;"></div>
-        <span class="badge badge-purple">Compliance</span>
-      </div>
+      <a href="healthcare.html" style="text-decoration:none; color:inherit;">
+        <div class="card" style="text-align:center; cursor:pointer;">
+          <div style="font-size:40px; margin-bottom:12px;">🏥</div>
+          <h4 class="t-h4 mb-8">Healthcare &amp; Life Sciences</h4>
+          <p class="t-xs text-muted">Data operations, compliance, pharma analytics, patient journey</p>
+          <div class="divider" style="margin:16px 0;"></div>
+          <span class="badge badge-purple">Compliance</span>
+        </div>
+      </a>
 
-      <div class="card" style="text-align:center; cursor:pointer;">
-        <div style="font-size:40px; margin-bottom:12px;">🛍️</div>
-        <h4 class="t-h4 mb-8">Retail &amp; Ecommerce</h4>
-        <p class="t-xs text-muted">Customer analytics, personalisation, attribution, inventory intelligence</p>
-        <div class="divider" style="margin:16px 0;"></div>
-        <span class="badge badge-blue">Personalisation</span>
-      </div>
+      <a href="retail-ecommerce.html" style="text-decoration:none; color:inherit;">
+        <div class="card" style="text-align:center; cursor:pointer;">
+          <div style="font-size:40px; margin-bottom:12px;">🛍️</div>
+          <h4 class="t-h4 mb-8">Retail &amp; Ecommerce</h4>
+          <p class="t-xs text-muted">Customer analytics, personalisation, attribution, inventory intelligence</p>
+          <div class="divider" style="margin:16px 0;"></div>
+          <span class="badge badge-blue">Personalisation</span>
+        </div>
+      </a>
 
-      <div class="card" style="text-align:center; cursor:pointer;">
-        <div style="font-size:40px; margin-bottom:12px;">🏦</div>
-        <h4 class="t-h4 mb-8">Financial Services</h4>
-        <p class="t-xs text-muted">Risk analytics, client 360, regulatory reporting, revenue intelligence</p>
-        <div class="divider" style="margin:16px 0;"></div>
-        <span class="badge" style="background:#dcfce7;color:#166534;">Risk &amp; Compliance</span>
-      </div>
+      <a href="financial-services.html" style="text-decoration:none; color:inherit;">
+        <div class="card" style="text-align:center; cursor:pointer;">
+          <div style="font-size:40px; margin-bottom:12px;">🏦</div>
+          <h4 class="t-h4 mb-8">Financial Services</h4>
+          <p class="t-xs text-muted">Risk analytics, client 360, regulatory reporting, revenue intelligence</p>
+          <div class="divider" style="margin:16px 0;"></div>
+          <span class="badge" style="background:#dcfce7;color:#166534;">Risk &amp; Compliance</span>
+        </div>
+      </a>
 
-      <div class="card" style="text-align:center; cursor:pointer;">
-        <div style="font-size:40px; margin-bottom:12px;">🚗</div>
-        <h4 class="t-h4 mb-8">Auto Dealership</h4>
-        <p class="t-xs text-muted">Inventory analytics, lead scoring, service retention, dealer performance</p>
-        <div class="divider" style="margin:16px 0;"></div>
-        <span class="badge" style="background:#fef3c7;color:#92400e;">Dealer Ops</span>
-      </div>
+      <a href="auto-dealership.html" style="text-decoration:none; color:inherit;">
+        <div class="card" style="text-align:center; cursor:pointer;">
+          <div style="font-size:40px; margin-bottom:12px;">🚗</div>
+          <h4 class="t-h4 mb-8">Auto Dealership</h4>
+          <p class="t-xs text-muted">Inventory analytics, lead scoring, service retention, dealer performance</p>
+          <div class="divider" style="margin:16px 0;"></div>
+          <span class="badge" style="background:#fef3c7;color:#92400e;">Dealer Ops</span>
+        </div>
+      </a>
 
     </div>
   </div>

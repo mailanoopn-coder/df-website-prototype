@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe — Financial Services — Decision Foundry</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #eaeaea; color: #333; }
+
+    .wf-label { position: absolute; top: 10px; left: 10px; background: #555; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 2px; letter-spacing: 1px; text-transform: uppercase; pointer-events: none; z-index: 10; }
+    .wf-note { display: block; background: #fff8dc; border: 1px solid #f0c040; color: #7a5c00; font-size: 10px; padding: 5px 10px; border-radius: 3px; margin-top: 8px; }
+    .wf-img { background: #d4d4d4; border: 2px dashed #bbb; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px; font-style: italic; text-align: center; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .flex-row { display: flex; align-items: center; gap: 16px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .text-center { text-align: center; }
+    .relative { position: relative; }
+
+    :root {
+      --navy: #1b1f3a; --navy-mid: #252a4a;
+      --accent: #0284c7; --accent-light: #e0f2fe; --accent-mid: #0369a1;
+      --light-bg: #f7f8fc; --border: #e0e3ec; --muted: #6b7280;
+    }
+
+    .t-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-mid); margin-bottom: 10px; }
+    .t-h1 { font-size: 50px; font-weight: 800; line-height: 1.15; }
+    .t-h2 { font-size: 36px; font-weight: 700; line-height: 1.25; }
+    .t-h3 { font-size: 22px; font-weight: 700; }
+    .t-h4 { font-size: 16px; font-weight: 700; }
+    .t-body { font-size: 16px; line-height: 1.65; }
+    .t-sm { font-size: 14px; line-height: 1.6; }
+    .t-xs { font-size: 12px; }
+    .text-white { color: #fff; }
+    .text-light { color: rgba(255,255,255,0.72); }
+    .text-muted { color: var(--muted); }
+
+    .py-xs { padding-top: 20px; padding-bottom: 20px; }
+    .py-sm { padding-top: 40px; padding-bottom: 40px; }
+    .py-md { padding-top: 64px; padding-bottom: 64px; }
+    .py-lg { padding-top: 96px; padding-bottom: 96px; }
+    .mt-8 { margin-top: 8px; } .mt-12 { margin-top: 12px; } .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; } .mt-32 { margin-top: 32px; }
+    .mb-8 { margin-bottom: 8px; } .mb-12 { margin-bottom: 12px; } .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; } .mb-32 { margin-bottom: 32px; } .mb-48 { margin-bottom: 48px; }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; font-size: 15px; font-weight: 700; border-radius: 6px; cursor: pointer; border: none; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: transparent; border: 2px solid rgba(255,255,255,0.4); color: #fff; }
+    .btn-sm { padding: 9px 18px; font-size: 13px; }
+
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 28px; }
+    .card-accent { background: rgba(2,132,199,0.07); border: 1px solid rgba(2,132,199,0.2); border-radius: 10px; padding: 24px; }
+
+    .icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; flex-shrink: 0; }
+    .icon-accent { background: var(--accent-light); }
+
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; }
+    .badge-accent { background: var(--accent-light); color: var(--accent-mid); }
+    .badge-green { background: #d1fae5; color: #065f46; }
+
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 56px; }
+    .divider { height: 1px; background: var(--border); }
+    .quote-bar { border-left: 4px solid var(--accent); padding-left: 20px; }
+
+    section { position: relative; }
+    .s-nav        { background: #fff; box-shadow: 0 1px 0 var(--border); position: sticky; top: 0; z-index: 100; }
+    .s-breadcrumb { background: var(--navy-mid); }
+    .s-hero       { background: var(--navy); }
+    .s-gap        { background: var(--light-bg); }
+    .s-services   { background: #fff; }
+    .s-stack      { background: var(--light-bg); }
+    .s-process    { background: #fff; }
+    .s-case       { background: var(--navy-mid); }
+    .s-outcomes   { background: var(--light-bg); }
+    .s-related    { background: #fff; }
+    .s-cta        { background: var(--accent-mid); }
+    .s-footer     { background: #111827; }
+
+    .page-meta { background: #2a2f52; color: rgba(255,255,255,0.5); font-size: 11px; text-align: center; padding: 6px; letter-spacing: 1px; text-transform: uppercase; }
+    .nav-link { font-size: 14px; font-weight: 600; color: #333; text-decoration: none; cursor: pointer; }
+
+    .checklist { list-style: none; }
+    .checklist li { padding: 6px 0; padding-left: 24px; position: relative; font-size: 14px; }
+    .checklist li::before { content: '✓'; position: absolute; left: 0; color: var(--accent-mid); font-weight: bold; }
+
+    .dash-panel { background: #0d1542; border: 1px solid rgba(2,132,199,0.25); border-radius: 14px; padding: 20px; }
+    .dash-header { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+    .dash-kpi-row { display: flex; gap: 12px; margin-bottom: 16px; }
+    .dash-kpi { flex: 1; background: rgba(255,255,255,0.07); border-radius: 8px; padding: 12px; }
+    .dash-kpi-val { font-size: 22px; font-weight: 800; color: #7dd3fc; line-height: 1; }
+    .dash-kpi-label { font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+    .dash-kpi-delta { font-size: 11px; color: #38bdf8; }
+    .dash-chart-bg { background: rgba(255,255,255,0.04); border-radius: 6px; height: 80px; display: flex; align-items: flex-end; gap: 6px; padding: 8px; }
+    .dash-bar { border-radius: 2px 2px 0 0; flex: 1; }
+
+    .gap-col { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 24px; }
+    .metric-bar { background: var(--navy-mid); }
+    .metric-num { font-size: 36px; font-weight: 800; color: #7dd3fc; }
+    .metric-label { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+<div class="page-meta">Wireframe · Decision Foundry · Financial Services — Industry Page · v1.0 · 2026-02-21</div>
+
+<!-- 01 NAV -->
+<section class="s-nav relative">
+  <div class="wf-label">01 · Navigation (shared component)</div>
+  <div class="container py-xs">
+    <div class="flex-between">
+      <a href="homepage.html" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+        <div class="wf-img" style="width:36px;height:36px;border-radius:6px;"></div>
+        <span style="font-size:18px; font-weight:800; color:var(--navy);">Decision Foundry</span>
+      </a>
+      <nav style="display:flex; align-items:center; gap:32px;">
+        <span class="nav-link">Services ▾</span>
+        <span class="nav-link">AI Agents ▾</span>
+        <span class="nav-link" style="color:var(--accent); border-bottom:2px solid var(--accent); padding-bottom:2px;">Industries ▾</span>
+        <span class="nav-link">Case Studies</span>
+        <span class="nav-link">Resources ▾</span>
+        <span class="nav-link">About</span>
+      </nav>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <span class="nav-link" style="color:var(--accent);">+1 646 396 0346</span>
+        <a class="btn btn-primary btn-sm">Book a Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 BREADCRUMB -->
+<section class="s-breadcrumb relative py-xs">
+  <span class="wf-label">02 · BREADCRUMB</span>
+  <div class="container">
+    <p class="t-xs" style="color:rgba(255,255,255,0.5);">Home &rsaquo; Industries &rsaquo; <span style="color:#fff; font-weight:600;">Financial Services</span></p>
+  </div>
+</section>
+
+<!-- 03 HERO -->
+<section class="s-hero relative py-lg">
+  <span class="wf-label">03 · HERO + FINANCIAL ANALYTICS MOCKUP</span>
+  <div class="container">
+    <div class="grid-2" style="align-items:center; gap:56px;">
+      <div>
+        <p class="t-eyebrow" style="color:#7dd3fc;">🏦 FINANCIAL SERVICES</p>
+        <h1 class="t-h1 text-white mb-16">Risk Intelligence and Client Insights — At Scale.</h1>
+        <p class="t-body text-light mb-24">Financial services firms face a dual mandate: manage risk with precision and grow client relationships at scale. Decision Foundry delivers the data infrastructure, analytics, and AI capabilities that top banks, wealth managers, and insurers use to see risk earlier, serve clients better, and meet regulatory demands without friction.</p>
+        <div class="flex-wrap mb-24">
+          <span class="badge badge-accent">Risk Analytics</span>
+          <span class="badge badge-accent">Client 360</span>
+          <span class="badge badge-accent">Regulatory Reporting</span>
+          <span class="badge badge-accent">Revenue Intelligence</span>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-primary">Get a FinServ Data Assessment</a>
+          <a class="btn btn-secondary">See Client Case Studies</a>
+        </div>
+        <div class="wf-note mt-16">↳ CTA 1 → discovery form. CTA 2 → case study library.</div>
+      </div>
+      <!-- Right: Financial Dashboard Mockup -->
+      <div class="dash-panel">
+        <div class="dash-header">Portfolio Risk Intelligence — Real-Time View</div>
+        <div class="dash-kpi-row">
+          <div class="dash-kpi">
+            <div class="dash-kpi-val">$4.8B</div>
+            <div class="dash-kpi-label">AUM Monitored</div>
+            <div class="dash-kpi-delta">▲ 12% YTD</div>
+          </div>
+          <div class="dash-kpi">
+            <div class="dash-kpi-val">0.3%</div>
+            <div class="dash-kpi-label">Portfolio-at-Risk</div>
+            <div class="dash-kpi-delta">↓ from 1.1%</div>
+          </div>
+          <div class="dash-kpi">
+            <div class="dash-kpi-val">98.4%</div>
+            <div class="dash-kpi-label">Regulatory Accuracy</div>
+            <div class="dash-kpi-delta">↑ from 87%</div>
+          </div>
+        </div>
+        <div style="font-size:10px; color:rgba(255,255,255,0.35); margin-bottom:6px; letter-spacing:0.5px; text-transform:uppercase;">Risk Score Distribution — Active Portfolio</div>
+        <div class="dash-chart-bg">
+          <div class="dash-bar" style="height:90%; background:rgba(125,211,252,0.5);"></div>
+          <div class="dash-bar" style="height:75%; background:rgba(125,211,252,0.45);"></div>
+          <div class="dash-bar" style="height:40%; background:rgba(125,211,252,0.35);"></div>
+          <div class="dash-bar" style="height:20%; background:rgba(239,68,68,0.4);"></div>
+          <div class="dash-bar" style="height:10%; background:rgba(239,68,68,0.5);"></div>
+          <div class="dash-bar" style="height:5%; background:rgba(239,68,68,0.6);"></div>
+        </div>
+        <div style="background:rgba(2,132,199,0.12); border:1px solid rgba(2,132,199,0.35); border-radius:6px; padding:10px 14px; margin-top:12px;">
+          <div style="font-size:10px; color:#7dd3fc; font-weight:700; margin-bottom:4px;">⚡ RISK AI ALERT</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.8);">3 high-concentration positions exceed 8% threshold. Rebalancing recommendations generated. Compliance team notified — review required within 24hr.</div>
+        </div>
+        <div class="wf-note mt-12">↳ SOC 2 Type II compliant — all client data encrypted at rest and in transit</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 TRUST METRICS -->
+<section class="metric-bar relative">
+  <span class="wf-label">04 · TRUST METRICS — FINANCIAL SERVICES</span>
+  <div class="container">
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); border-left:1px solid rgba(255,255,255,0.08);">
+      <div style="text-align:center; padding:24px 16px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">$50B+</div>
+        <div class="metric-label">Assets Under Analytics</div>
+      </div>
+      <div style="text-align:center; padding:24px 16px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">70%</div>
+        <div class="metric-label">Faster Regulatory Reporting</div>
+      </div>
+      <div style="text-align:center; padding:24px 16px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">40+</div>
+        <div class="metric-label">FinServ Clients Served</div>
+      </div>
+      <div style="text-align:center; padding:24px 16px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">SOC 2</div>
+        <div class="metric-label">Type II Compliant Architecture</div>
+      </div>
+      <div style="text-align:center; padding:24px 16px;">
+        <div class="metric-num">20+</div>
+        <div class="metric-label">Years Financial Data Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 THE CHALLENGE -->
+<section class="s-gap relative py-md">
+  <span class="wf-label">05 · THE FINANCIAL SERVICES DATA CHALLENGE</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">The core problem</p>
+      <h2 class="t-h2">Legacy Systems Are Your Biggest Risk Factor</h2>
+      <p class="t-body text-muted mt-12">Financial services firms run on decades of accumulated technology debt. Data lives in core banking systems, risk platforms, CRM tools, and spreadsheets — and none of them talk to each other. The result: slow decisions, manual compliance, and missed client opportunities.</p>
+    </div>
+    <div style="background:var(--navy); border-radius:12px; padding:40px; margin-bottom:32px;">
+      <div class="grid-2" style="gap:48px; align-items:start;">
+        <div class="gap-col">
+          <p class="t-xs mb-16" style="font-weight:700; letter-spacing:1px; text-transform:uppercase; color:rgba(239,68,68,0.8);">WITHOUT DECISION FOUNDRY</p>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">🏦 Core systems locked in siloes</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">Core banking, risk, CRM, and trading platforms each have separate data models — no unified client view possible.</p>
+            </div>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">📋 Regulatory reporting is manual and error-prone</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">Teams spend days extracting, reconciling, and formatting data for regulators — with audit exposure at every step.</p>
+            </div>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">👤 Client 360 exists only on paper</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">Advisors can't see the full picture of a client's products, risk profile, and wallet share in one place.</p>
+            </div>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">⚠️ Risk flags are discovered late</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">Concentration risk, credit deterioration, and fraud signals surface days or weeks after the fact.</p>
+            </div>
+          </div>
+        </div>
+        <div class="gap-col" style="border-color:rgba(2,132,199,0.3);">
+          <p class="t-xs mb-16" style="font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#7dd3fc;">WITH DECISION FOUNDRY</p>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">⚡ Unified financial data fabric</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">All source systems — core banking, risk, CRM, trading — harmonised into a governed, compliant data layer.</p>
+            </div>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">🤖 Automated, validated regulatory reporting</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">Scheduled report generation with built-in validation rules — compliant submissions in hours, not days.</p>
+            </div>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">👤 True Client 360 in Salesforce</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">Every advisor sees a complete client picture — products, wallet share, risk profile, and next-best-action — in one screen.</p>
+            </div>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">🛡️ Real-time risk signal detection</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">AI models surface concentration risk, credit deterioration, and fraud signals in real time — before exposure grows.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 SERVICE PILLARS -->
+<section class="s-services relative py-md">
+  <span class="wf-label">06 · CORE CAPABILITIES FOR FINANCIAL SERVICES</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">What we deliver</p>
+      <h2 class="t-h2">Financial Intelligence From Risk to Revenue</h2>
+      <p class="t-body text-muted mt-12">End-to-end data and analytics capabilities built for the regulatory, security, and performance demands of financial services.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <div class="icon icon-accent">🛡️</div>
+        <h3 class="t-h3 mb-8">Risk Analytics &amp; Monitoring</h3>
+        <p class="t-sm text-muted mb-16">Real-time risk dashboards and AI models that surface credit risk, concentration risk, market exposure, and fraud signals before they become losses.</p>
+        <ul class="checklist">
+          <li>Real-time credit risk scoring</li>
+          <li>Concentration &amp; exposure monitoring</li>
+          <li>Fraud signal detection</li>
+          <li>Stress testing &amp; scenario modelling</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon icon-accent">👤</div>
+        <h3 class="t-h3 mb-8">Client 360 &amp; Advisor Intelligence</h3>
+        <p class="t-sm text-muted mb-16">A unified client view in Salesforce Financial Services Cloud — every advisor sees products, wallet share, risk profile, life events, and next-best-action in one place.</p>
+        <ul class="checklist">
+          <li>Salesforce FSC implementation</li>
+          <li>Wallet share analysis</li>
+          <li>Next-best-action recommendations</li>
+          <li>Life event trigger automation</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon icon-accent">📋</div>
+        <h3 class="t-h3 mb-8">Regulatory Reporting &amp; Compliance</h3>
+        <p class="t-sm text-muted mb-16">Automated, validated reporting for SEC, FINRA, Basel III, Solvency II, and local regulatory requirements — reducing manual effort and audit risk.</p>
+        <ul class="checklist">
+          <li>Automated regulatory filings</li>
+          <li>Built-in validation &amp; reconciliation</li>
+          <li>Full audit trail &amp; data lineage</li>
+          <li>Multi-jurisdiction support</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon icon-accent">💰</div>
+        <h3 class="t-h3 mb-8">Revenue &amp; Product Intelligence</h3>
+        <p class="t-sm text-muted mb-16">Cross-product revenue analytics, profitability modelling by segment and relationship, and pricing intelligence — identifying where to grow and where to rationalise.</p>
+        <ul class="checklist">
+          <li>Product profitability analysis</li>
+          <li>Relationship revenue attribution</li>
+          <li>Cross-sell opportunity scoring</li>
+          <li>Fee &amp; margin analytics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 AI CAPABILITIES -->
+<section class="s-stack relative py-md">
+  <span class="wf-label">07 · AI CAPABILITIES FOR FINANCIAL SERVICES</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">AI in Finance</p>
+      <h2 class="t-h2">Explainable, Auditable AI for Regulated Environments</h2>
+      <p class="t-body text-muted mt-12">Every AI model we deploy in financial services is designed to be explainable, auditable, and compliant with model risk management (SR 11-7) requirements.</p>
+    </div>
+    <div class="grid-3" style="gap:28px;">
+      <div class="card-accent" style="border-radius:12px; padding:32px;">
+        <div style="font-size:36px; margin-bottom:12px;">🔮</div>
+        <h3 class="t-h3 mb-8" style="color:var(--accent-mid);">Credit Risk &amp; Fraud AI</h3>
+        <p class="t-sm text-muted mb-16">ML models that score credit applications, monitor portfolio deterioration, and detect fraud patterns in real time — with full model explainability documentation for model risk review.</p>
+        <ul class="checklist">
+          <li>Real-time credit scoring</li>
+          <li>Portfolio deterioration alerts</li>
+          <li>Fraud pattern detection</li>
+          <li>SR 11-7 compliant model documentation</li>
+        </ul>
+      </div>
+      <div class="card-accent" style="border-radius:12px; padding:32px;">
+        <div style="font-size:36px; margin-bottom:12px;">🤝</div>
+        <h3 class="t-h3 mb-8" style="color:var(--accent-mid);">Advisor AI Assistant</h3>
+        <p class="t-sm text-muted mb-16">A Salesforce-embedded AI assistant that briefs advisors before client meetings, surfaces cross-sell opportunities, flags life events, and drafts personalised outreach — saving hours every week.</p>
+        <ul class="checklist">
+          <li>Pre-meeting client briefings</li>
+          <li>Cross-sell &amp; upsell signals</li>
+          <li>Life event detection &amp; alerts</li>
+          <li>Personalised outreach drafting</li>
+        </ul>
+      </div>
+      <div class="card-accent" style="border-radius:12px; padding:32px;">
+        <div style="font-size:36px; margin-bottom:12px;">📊</div>
+        <h3 class="t-h3 mb-8" style="color:var(--accent-mid);">MemoSight for Finance Reporting</h3>
+        <p class="t-sm text-muted mb-16">Automated financial performance commentary and executive reporting — generating structured risk summaries, portfolio narratives, and board-level briefings from your data warehouse on schedule.</p>
+        <ul class="checklist">
+          <li>Automated board-level reports</li>
+          <li>Risk narrative generation</li>
+          <li>Portfolio performance commentary</li>
+          <li>Multi-format delivery</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 TECH STACK -->
+<section class="s-process relative py-md">
+  <span class="wf-label">08 · TECHNOLOGY STACK</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">Technology</p>
+      <h2 class="t-h2">Enterprise-Grade Financial Technology Stack</h2>
+      <p class="t-body text-muted mt-12">Built for the security, compliance, and performance standards of regulated financial environments.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-bottom:32px;">
+      <div class="card" style="text-align:center; padding:24px;">
+        <div style="font-size:32px; margin-bottom:8px;">☁️</div>
+        <div class="t-h4 mb-4">Salesforce FSC</div>
+        <p class="t-xs text-muted">Financial Services Cloud — Client 360, advisor tools, and CRM for wealth and banking</p>
+      </div>
+      <div class="card" style="text-align:center; padding:24px;">
+        <div style="font-size:32px; margin-bottom:8px;">❄️</div>
+        <div class="t-h4 mb-4">Snowflake</div>
+        <p class="t-xs text-muted">Financial data warehouse with VPC deployment, row-level security, and data clean rooms</p>
+      </div>
+      <div class="card" style="text-align:center; padding:24px;">
+        <div style="font-size:32px; margin-bottom:8px;">🔥</div>
+        <div class="t-h4 mb-4">Databricks</div>
+        <p class="t-xs text-muted">Risk model development, MLOps, and real-time scoring pipelines with Unity Catalog governance</p>
+      </div>
+      <div class="card" style="text-align:center; padding:24px;">
+        <div style="font-size:32px; margin-bottom:8px;">📊</div>
+        <div class="t-h4 mb-4">Power BI / Tableau</div>
+        <p class="t-xs text-muted">Executive risk dashboards, regulatory reporting views, and board-level analytics</p>
+      </div>
+    </div>
+    <div style="background:var(--light-bg); border-radius:10px; padding:24px; text-align:center;">
+      <p class="t-sm text-muted"><strong>Also supports:</strong> Bloomberg data feeds, Fivetran pipelines, FIS, Temenos, core banking integrations, Azure Government Cloud, AWS GovCloud, and Salesforce Shield encryption</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 CASE STUDY -->
+<section class="s-case relative py-md">
+  <span class="wf-label">09 · CASE STUDY</span>
+  <div class="container">
+    <div class="grid-2" style="align-items:center; gap:64px;">
+      <div class="wf-img" style="height:320px; border-radius:12px; flex-direction:column; gap:8px; font-size:13px;">
+        <span style="font-size:28px;">📸</span>
+        Case study featured visual — wealth management analytics
+      </div>
+      <div>
+        <span class="badge badge-accent" style="margin-bottom:16px;">Wealth Management</span>
+        <h2 class="t-h2 text-white mb-16">70% Faster Regulatory Reporting — Zero Audit Findings</h2>
+        <div class="quote-bar mb-24">
+          <p class="t-body" style="color:rgba(255,255,255,0.8);">"Before Decision Foundry, our compliance team spent two weeks every quarter building the same reports. Now it's automated, validated, and we've had zero audit findings in three consecutive cycles."</p>
+          <p class="t-xs mt-8" style="color:rgba(255,255,255,0.5);">— Chief Compliance Officer, Regional Wealth Management Firm</p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:28px;">
+          <div style="text-align:center;">
+            <div style="font-size:40px; font-weight:800; color:#7dd3fc;">70%</div>
+            <p class="t-xs" style="color:rgba(255,255,255,0.55); margin-top:6px;">Faster regulatory reporting</p>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:40px; font-weight:800; color:#7dd3fc;">0</div>
+            <p class="t-xs" style="color:rgba(255,255,255,0.55); margin-top:6px;">Audit findings post-implementation</p>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:40px; font-weight:800; color:#7dd3fc;">$4.8B</div>
+            <p class="t-xs" style="color:rgba(255,255,255,0.55); margin-top:6px;">AUM under analytics</p>
+          </div>
+        </div>
+        <a class="btn btn-primary">Read the Full Case Study →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 OUTCOMES -->
+<section class="s-outcomes relative py-md">
+  <span class="wf-label">10 · MEASURABLE OUTCOMES</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">Proven results</p>
+      <h2 class="t-h2">What Financial Services Firms Achieve</h2>
+    </div>
+    <div class="grid-4">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:40px; font-weight:800; color:var(--accent-mid); margin-bottom:8px;">70%</div>
+        <p class="t-sm text-muted">Reduction in regulatory reporting preparation time</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:40px; font-weight:800; color:var(--accent-mid); margin-bottom:8px;">3×</div>
+        <p class="t-sm text-muted">Faster risk signal detection vs. legacy batch processing</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:40px; font-weight:800; color:var(--accent-mid); margin-bottom:8px;">22%</div>
+        <p class="t-sm text-muted">Increase in advisor-driven cross-sell conversion</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:40px; font-weight:800; color:var(--accent-mid); margin-bottom:8px;">100%</div>
+        <p class="t-sm text-muted">Regulatory submission accuracy — zero restatements</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 RELATED SERVICES -->
+<section class="s-related relative py-md">
+  <span class="wf-label">11 · RELATED SERVICES</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">Go deeper</p>
+      <h2 class="t-h2">Services That Power Financial Intelligence</h2>
+    </div>
+    <div class="grid-3" style="gap:24px;">
+      <a href="salesforce-sales-service-cloud.html" style="text-decoration:none;">
+        <div class="card" style="cursor:pointer;">
+          <div style="font-size:28px; margin-bottom:12px;">☁️</div>
+          <h4 class="t-h4 mb-8">Salesforce Financial Services Cloud</h4>
+          <p class="t-sm text-muted">Client 360, advisor tools, and CRM built specifically for banking and wealth management.</p>
+          <p style="color:var(--accent-mid); font-size:13px; font-weight:700; margin-top:12px;">Explore →</p>
+        </div>
+      </a>
+      <a href="databricks.html" style="text-decoration:none;">
+        <div class="card" style="cursor:pointer;">
+          <div style="font-size:28px; margin-bottom:12px;">🔥</div>
+          <h4 class="t-h4 mb-8">Databricks — Risk Modelling</h4>
+          <p class="t-sm text-muted">Credit risk, fraud detection, and financial ML models with full governance and audit trails.</p>
+          <p style="color:var(--accent-mid); font-size:13px; font-weight:700; margin-top:12px;">Explore →</p>
+        </div>
+      </a>
+      <a href="data-foundation.html" style="text-decoration:none;">
+        <div class="card" style="cursor:pointer;">
+          <div style="font-size:28px; margin-bottom:12px;">🏗️</div>
+          <h4 class="t-h4 mb-8">Data Foundation &amp; Governance</h4>
+          <p class="t-sm text-muted">Secure, governed data architecture connecting core banking, risk, and CRM systems.</p>
+          <p style="color:var(--accent-mid); font-size:13px; font-weight:700; margin-top:12px;">Explore →</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 12 CTA BAND -->
+<section class="s-cta relative py-md">
+  <span class="wf-label">12 · CTA BAND</span>
+  <div class="container text-center">
+    <h2 class="t-h2 text-white mb-16">Ready to See Risk Earlier and Serve Clients Better?</h2>
+    <p class="t-body mb-32" style="color:rgba(255,255,255,0.8); max-width:560px; margin-left:auto; margin-right:auto;">Start with a complimentary 30-minute financial data assessment. We'll identify your biggest risk intelligence gaps and regulatory reporting opportunities.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a class="btn" style="background:#fff; color:var(--accent-mid);">Book a Free FinServ Assessment</a>
+      <a class="btn btn-secondary">Download the Financial Data Guide</a>
+    </div>
+  </div>
+</section>
+
+<!-- 13 FOOTER -->
+<section class="s-footer relative py-md">
+  <span class="wf-label">13 · FOOTER (shared component)</span>
+  <div class="container">
+    <div class="grid-4" style="gap:40px; margin-bottom:48px;">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+          <div class="wf-img" style="width:32px;height:32px;border-radius:6px;"></div>
+          <span style="font-size:16px; font-weight:800; color:#fff;">Decision Foundry</span>
+        </div>
+        <p class="t-xs" style="color:rgba(255,255,255,0.45); line-height:1.7;">Trusted by leading banks, wealth managers, and insurers to deliver data intelligence with precision and compliance.</p>
+      </div>
+      <div>
+        <p class="t-xs" style="font-weight:700; color:rgba(255,255,255,0.5); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px;">Services</p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a href="data-foundation.html" class="nav-link" style="color:rgba(255,255,255,0.6); font-size:13px; font-weight:400;">Data Foundation</a>
+          <a href="data-unification.html" class="nav-link" style="color:rgba(255,255,255,0.6); font-size:13px; font-weight:400;">Data Unification</a>
+          <a href="data-activation.html" class="nav-link" style="color:rgba(255,255,255,0.6); font-size:13px; font-weight:400;">Data Activation</a>
+          <a href="salesforce-services.html" class="nav-link" style="color:rgba(255,255,255,0.6); font-size:13px; font-weight:400;">Salesforce Services</a>
+        </div>
+      </div>
+      <div>
+        <p class="t-xs" style="font-weight:700; color:rgba(255,255,255,0.5); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px;">Industries</p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a href="media-advertising.html" class="nav-link" style="color:rgba(255,255,255,0.6); font-size:13px; font-weight:400;">Media &amp; Advertising</a>
+          <a href="healthcare.html" class="nav-link" style="color:rgba(255,255,255,0.6); font-size:13px; font-weight:400;">Healthcare &amp; Life Sciences</a>
+          <a href="retail-ecommerce.html" class="nav-link" style="color:rgba(255,255,255,0.6); font-size:13px; font-weight:400;">Retail &amp; Ecommerce</a>
+          <a href="financial-services.html" class="nav-link" style="color:#7dd3fc; font-size:13px; font-weight:600;">Financial Services</a>
+          <a href="auto-dealership.html" class="nav-link" style="color:rgba(255,255,255,0.6); font-size:13px; font-weight:400;">Auto Dealership</a>
+        </div>
+      </div>
+      <div>
+        <p class="t-xs" style="font-weight:700; color:rgba(255,255,255,0.5); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px;">Contact</p>
+        <p class="t-xs" style="color:rgba(255,255,255,0.55); line-height:1.8;">sales@decisionfoundry.com<br>+1 646 396 0346<br>1325 Avenue of the Americas<br>New York, NY 10019</p>
+      </div>
+    </div>
+    <div class="divider" style="background:rgba(255,255,255,0.1); margin-bottom:24px;"></div>
+    <div class="flex-between">
+      <p class="t-xs" style="color:rgba(255,255,255,0.3);">© 2026 Decision Foundry. All rights reserved.</p>
+      <div style="display:flex; gap:16px;">
+        <span class="t-xs" style="color:rgba(255,255,255,0.3);">Privacy Policy</span>
+        <span class="t-xs" style="color:rgba(255,255,255,0.3);">Terms of Service</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
