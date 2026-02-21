@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe — Databricks Services — Decision Foundry</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #eaeaea; color: #333; }
+
+    .wf-label { position: absolute; top: 10px; left: 10px; background: #555; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 2px; letter-spacing: 1px; text-transform: uppercase; pointer-events: none; z-index: 10; }
+    .wf-note { display: block; background: #fff8dc; border: 1px solid #f0c040; color: #7a5c00; font-size: 10px; padding: 5px 10px; border-radius: 3px; margin-top: 8px; }
+    .wf-img { background: #d4d4d4; border: 2px dashed #bbb; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px; font-style: italic; text-align: center; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .flex-row { display: flex; align-items: center; gap: 16px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; }
+    .flex-center { display: flex; align-items: center; justify-content: center; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .text-center { text-align: center; }
+    .relative { position: relative; }
+
+    :root {
+      --navy: #1b1f3a; --navy-mid: #252a4a;
+      --orange: #ff5c35; --orange-light: #fff0ec; --orange-mid: #e84c1e;
+      --orange-glow: rgba(255, 92, 53, 0.18);
+      --accent: #4da6ff; --accent2: #7c5cfc;
+      --light-bg: #f7f8fc; --border: #e0e3ec; --muted: #6b7280;
+    }
+
+    .t-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange-mid); margin-bottom: 10px; }
+    .t-h1 { font-size: 50px; font-weight: 800; line-height: 1.15; }
+    .t-h2 { font-size: 36px; font-weight: 700; line-height: 1.25; }
+    .t-h3 { font-size: 22px; font-weight: 700; }
+    .t-h4 { font-size: 16px; font-weight: 700; }
+    .t-body { font-size: 16px; line-height: 1.65; }
+    .t-sm { font-size: 14px; line-height: 1.6; }
+    .t-xs { font-size: 12px; }
+    .text-white { color: #fff; }
+    .text-light { color: rgba(255,255,255,0.72); }
+    .text-muted { color: var(--muted); }
+    .text-orange { color: var(--orange-mid); }
+
+    .py-xs { padding-top: 20px; padding-bottom: 20px; }
+    .py-sm { padding-top: 40px; padding-bottom: 40px; }
+    .py-md { padding-top: 64px; padding-bottom: 64px; }
+    .py-lg { padding-top: 96px; padding-bottom: 96px; }
+    .mt-8 { margin-top: 8px; } .mt-12 { margin-top: 12px; } .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; } .mt-32 { margin-top: 32px; }
+    .mb-8 { margin-bottom: 8px; } .mb-12 { margin-bottom: 12px; } .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; } .mb-32 { margin-bottom: 32px; } .mb-48 { margin-bottom: 48px; }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; font-size: 15px; font-weight: 700; border-radius: 6px; cursor: pointer; border: none; text-decoration: none; }
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-orange { background: var(--orange-mid); color: #fff; }
+    .btn-secondary { background: transparent; border: 2px solid rgba(255,255,255,0.4); color: #fff; }
+    .btn-outline { background: transparent; border: 2px solid var(--orange-mid); color: var(--orange-mid); }
+    .btn-sm { padding: 9px 18px; font-size: 13px; }
+
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 28px; }
+    .card-dark { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 28px; }
+    .card-orange { background: rgba(255,92,53,0.06); border: 1px solid rgba(255,92,53,0.2); border-radius: 10px; padding: 24px; }
+
+    .icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; flex-shrink: 0; }
+    .icon-orange { background: var(--orange-light); }
+    .icon-sm { width: 40px; height: 40px; font-size: 18px; border-radius: 8px; margin-bottom: 0; }
+
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; }
+    .badge-orange { background: var(--orange-light); color: #c2410c; }
+    .badge-ai { background: #ede9fe; color: #5b21b6; }
+
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 56px; }
+    .divider { height: 1px; background: var(--border); }
+    .logo-pill { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 10px 22px; font-size: 12px; font-weight: 700; color: #888; display: flex; align-items: center; justify-content: center; min-width: 90px; }
+
+    section { position: relative; }
+    .s-nav        { background: #fff; box-shadow: 0 1px 0 var(--border); position: sticky; top: 0; z-index: 100; }
+    .s-breadcrumb { background: var(--navy-mid); }
+    .s-hero       { background: var(--navy); }
+    .s-metrics    { background: #1a1a2e; }
+    .s-gap        { background: var(--light-bg); }
+    .s-services   { background: #fff; }
+    .s-ai         { background: var(--navy); }
+    .s-stack      { background: var(--light-bg); }
+    .s-process    { background: #fff; }
+    .s-case       { background: var(--navy-mid); }
+    .s-outcomes   { background: var(--light-bg); }
+    .s-related    { background: #fff; }
+    .s-cta        { background: var(--orange-mid); }
+    .s-footer     { background: #111827; }
+
+    .page-meta { background: #2a2f52; color: rgba(255,255,255,0.5); font-size: 11px; text-align: center; padding: 6px; letter-spacing: 1px; text-transform: uppercase; }
+    .nav-link { font-size: 14px; font-weight: 600; color: #333; text-decoration: none; cursor: pointer; }
+
+    .checklist { list-style: none; }
+    .checklist li { padding: 6px 0; padding-left: 24px; position: relative; font-size: 14px; }
+    .checklist li::before { content: '✓'; position: absolute; left: 0; color: var(--orange-mid); font-weight: bold; }
+    .checklist-dark li { color: rgba(255,255,255,0.8); }
+    .checklist-dark li::before { color: #fdba74; }
+
+    .stat-big { font-size: 48px; font-weight: 800; color: var(--orange-mid); line-height: 1; }
+
+    /* Lakehouse diagram mockup */
+    .lake-panel { background: #0d1230; border: 1px solid rgba(255,92,53,0.25); border-radius: 14px; padding: 20px; }
+    .lake-header { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+    .lake-layer { border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+    .lake-layer-label { font-size: 11px; font-weight: 700; }
+    .lake-layer-sub { font-size: 10px; margin-top: 2px; }
+    .lake-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .lake-pill { background: rgba(255,255,255,0.1); border-radius: 3px; padding: 2px 8px; font-size: 10px; color: rgba(255,255,255,0.7); font-weight: 600; }
+    .lake-pill-bright { background: rgba(255,92,53,0.3); border: 1px solid rgba(255,92,53,0.4); color: #fdba74; }
+
+    /* AI insight card */
+    .ai-card { background: rgba(255,92,53,0.1); border: 1px solid rgba(255,92,53,0.25); border-radius: 8px; padding: 12px 14px; margin-top: 12px; }
+    .ai-label { font-size: 10px; color: #fdba74; font-weight: 700; margin-bottom: 5px; letter-spacing: 0.5px; text-transform: uppercase; }
+    .ai-text { font-size: 12px; color: rgba(255,255,255,0.82); line-height: 1.5; }
+
+    /* Process stepper */
+    .step-row { display: flex; gap: 0; }
+    .step-item { flex: 1; text-align: center; position: relative; }
+    .step-num { width: 48px; height: 48px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; position: relative; z-index: 1; }
+    .step-connector { position: absolute; top: 24px; left: 50%; right: -50%; height: 2px; background: var(--orange-light); z-index: 0; }
+    .step-item:last-child .step-connector { display: none; }
+
+    /* Gap illustration */
+    .gap-col { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 24px; }
+
+    /* Metric bar */
+    .metric-bar { background: #1a1a2e; }
+    .metric-num { font-size: 36px; font-weight: 800; color: #fdba74; }
+    .metric-label { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+<div class="page-meta">Wireframe · Decision Foundry · Databricks Services — Service Page · v2.0 · 2026-02-20</div>
+
+<!-- 01 NAV -->
+<section class="s-nav relative">
+  <div class="wf-label">01 · Navigation (shared component)</div>
+  <div class="container py-xs">
+    <div class="flex-between">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="wf-img" style="width:36px;height:36px;border-radius:6px;"></div>
+        <span style="font-size:18px; font-weight:800; color:var(--navy);">Decision Foundry</span>
+      </div>
+      <nav style="display:flex; align-items:center; gap:32px;">
+        <span class="nav-link" style="color:var(--orange); border-bottom:2px solid var(--orange); padding-bottom:2px;">Services ▾</span>
+        <span class="nav-link">AI Agents ▾</span>
+        <span class="nav-link">Industries ▾</span>
+        <span class="nav-link">Case Studies</span>
+        <span class="nav-link">Resources ▾</span>
+        <span class="nav-link">About</span>
+      </nav>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <span class="nav-link" style="color:var(--orange);">+1 646 396 0346</span>
+        <a class="btn btn-primary btn-sm">Book a Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 BREADCRUMB -->
+<section class="s-breadcrumb relative py-xs">
+  <span class="wf-label">02 · BREADCRUMB</span>
+  <div class="container">
+    <p class="t-xs" style="color:rgba(255,255,255,0.5);">Home &rsaquo; Services &rsaquo; Data Unification &rsaquo; <span style="color:#fff; font-weight:600;">Databricks</span></p>
+  </div>
+</section>
+
+<!-- 03 HERO -->
+<section class="s-hero relative py-lg">
+  <span class="wf-label">03 · HERO + LAKEHOUSE ARCHITECTURE MOCKUP</span>
+  <div class="container">
+    <div class="grid-2" style="align-items:center; gap:56px;">
+      <div>
+        <p class="t-eyebrow" style="color:#fdba74;">🧱 DATABRICKS PRACTICE</p>
+        <h1 class="t-h1 text-white mb-16">Your AI Platform Needs a Lakehouse That Can Keep Up.</h1>
+        <p class="t-body text-light mb-24">Siloed data and brittle pipelines are the number one reason AI initiatives stall before they deliver value. We engineer Databricks Lakehouse architectures that unify your data, govern your models, and give your AI team a platform they can actually build on — at enterprise scale.</p>
+        <div class="flex-wrap mb-24">
+          <span class="badge badge-orange">Delta Lakehouse</span>
+          <span class="badge badge-ai">Mosaic AI / MLflow</span>
+          <span class="badge badge-orange">Unity Catalog</span>
+          <span class="badge badge-ai">LLMOps</span>
+          <span class="badge badge-orange">Delta Live Tables</span>
+          <span class="badge badge-ai">Vector Search</span>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-primary">Start a Databricks Assessment</a>
+          <a class="btn btn-secondary">See Architecture Examples</a>
+        </div>
+        <div class="wf-note mt-16">↳ CTA 1 → scoping form. CTA 2 → reference architecture gallery.</div>
+      </div>
+      <!-- Right: Lakehouse Architecture Mockup -->
+      <div class="lake-panel">
+        <div class="lake-header">Databricks Lakehouse Architecture — Live</div>
+
+        <!-- Layer: Sources -->
+        <div class="lake-layer" style="background:rgba(255,255,255,0.04);">
+          <div style="flex:1;">
+            <div class="lake-layer-label" style="color:rgba(255,255,255,0.5);">📥 DATA SOURCES</div>
+            <div class="lake-pills mt-8">
+              <span class="lake-pill">Salesforce CRM</span>
+              <span class="lake-pill">Marketo</span>
+              <span class="lake-pill">Shopify</span>
+              <span class="lake-pill">GA4</span>
+              <span class="lake-pill">+14 more</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrow -->
+        <div style="text-align:center; color:rgba(255,92,53,0.6); font-size:16px; margin:4px 0;">↓ Fivetran · dbt · Custom Connectors</div>
+
+        <!-- Layer: Bronze/Silver/Gold -->
+        <div class="lake-layer" style="background:rgba(255,92,53,0.08); border:1px solid rgba(255,92,53,0.2);">
+          <div style="flex:1;">
+            <div class="lake-layer-label" style="color:#fdba74;">🏛️ DELTA LAKEHOUSE — Bronze · Silver · Gold</div>
+            <div class="lake-pills mt-8">
+              <span class="lake-pill lake-pill-bright">Delta Lake</span>
+              <span class="lake-pill lake-pill-bright">Unity Catalog</span>
+              <span class="lake-pill lake-pill-bright">DLT Pipelines</span>
+              <span class="lake-pill">Auto Loader</span>
+              <span class="lake-pill">Z-Order</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrow -->
+        <div style="text-align:center; color:rgba(255,92,53,0.6); font-size:16px; margin:4px 0;">↓ Feature Store · MLflow Model Registry</div>
+
+        <!-- Layer: AI / ML -->
+        <div class="lake-layer" style="background:rgba(91,33,182,0.12); border:1px solid rgba(91,33,182,0.25);">
+          <div style="flex:1;">
+            <div class="lake-layer-label" style="color:#c4b5fd;">🤖 MOSAIC AI — ML & LLMOps</div>
+            <div class="lake-pills mt-8">
+              <span class="lake-pill" style="background:rgba(91,33,182,0.3); color:#c4b5fd;">MLflow</span>
+              <span class="lake-pill" style="background:rgba(91,33,182,0.3); color:#c4b5fd;">Vector Search</span>
+              <span class="lake-pill" style="background:rgba(91,33,182,0.3); color:#c4b5fd;">Model Serving</span>
+              <span class="lake-pill" style="background:rgba(91,33,182,0.3); color:#c4b5fd;">AI Gateway</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Insight -->
+        <div class="ai-card">
+          <div class="ai-label">⚡ PIPELINE HEALTH — AI MONITOR</div>
+          <div class="ai-text">All 23 DLT pipelines healthy. Avg. latency: 4.2 min. Unity Catalog: 1,847 governed assets. Model drift alert cleared — churn model retrained 2h ago.</div>
+        </div>
+        <div class="wf-note mt-12">↳ Interactive in final — expandable layers, live pipeline status, lineage graph</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 TRUST METRICS -->
+<section class="metric-bar relative">
+  <span class="wf-label">04 · TRUST METRICS</span>
+  <div class="container">
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); border-left:1px solid rgba(255,255,255,0.08);">
+      <div style="text-align:center; padding:24px 16px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">150+</div>
+        <div class="metric-label">Lakehouse Pipelines Built</div>
+      </div>
+      <div style="text-align:center; padding:24px 16px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">20+</div>
+        <div class="metric-label">Years Data Engineering</div>
+      </div>
+      <div style="text-align:center; padding:24px 16px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">40+</div>
+        <div class="metric-label">ML Models in Production</div>
+      </div>
+      <div style="text-align:center; padding:24px 16px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">90%</div>
+        <div class="metric-label">Avg. Pipeline Failure Reduction</div>
+      </div>
+      <div style="text-align:center; padding:24px 16px;">
+        <div class="metric-num">4×</div>
+        <div class="metric-label">Faster ML Training Cycles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 THE CHALLENGE -->
+<section class="s-gap relative py-md">
+  <span class="wf-label">05 · THE CHALLENGE — FRAGMENTED DATA VS. AI-READY LAKEHOUSE</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">The core problem</p>
+      <h2 class="t-h2">Fragmented Data Infrastructure Is Why AI Projects Fail</h2>
+      <p class="t-body text-muted mt-12">82% of AI initiatives stall at the data layer — not because of the models, but because the data is scattered, ungoverned, and not ML-ready. A Databricks Lakehouse solves this at the root.</p>
+    </div>
+    <div style="background:var(--navy); border-radius:12px; padding:40px; margin-bottom:32px;">
+      <div class="grid-2" style="gap:48px; align-items:start;">
+        <div class="gap-col">
+          <p class="t-xs mb-16" style="font-weight:700; letter-spacing:1px; text-transform:uppercase; color:rgba(239,68,68,0.8);">FRAGMENTED ARCHITECTURE — The Status Quo</p>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">🏚️ Data warehouse + data lake + ML platform = triple cost</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">Three separate systems with three governance models, three cost centres, and data that never quite matches across them.</p>
+            </div>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">🔥 Pipelines that break at 3am</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">Hand-coded ETL jobs with no idempotency guarantees — a schema change upstream breaks everything downstream.</p>
+            </div>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">🚧 Governance is a spreadsheet someone maintains</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">No centralised access control, no lineage, no certified data assets. Audit season is a fire drill.</p>
+            </div>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">🐢 ML models trained on stale feature data</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">No feature store, no model registry, no serving infrastructure. Models take months to reach production and drift unmonitored.</p>
+            </div>
+          </div>
+        </div>
+        <div class="gap-col" style="border-color:rgba(255,92,53,0.3);">
+          <p class="t-xs mb-16" style="font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#fdba74;">AI-READY LAKEHOUSE — With Decision Foundry</p>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">🧱 One platform for data + ML + AI</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">Delta Lakehouse combines the best of data warehouses and data lakes — one platform, one governance model, one bill.</p>
+            </div>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">⚡ Delta Live Tables for reliable, tested pipelines</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">Declarative pipelines with built-in data quality checks, automatic recovery, and full lineage tracking — no 3am pages.</p>
+            </div>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">🔐 Unity Catalog: one governance layer for everything</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">Column-level security, row filters, audit logs, and data lineage across all tables, files, models, and dashboards.</p>
+            </div>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">🤖 Mosaic AI: from experiment to production in days</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">MLflow for experiment tracking, Feature Store for reusable features, Model Serving for real-time inference, AI Gateway for LLM cost control.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 CORE SERVICES -->
+<section class="s-services relative py-md">
+  <span class="wf-label">06 · CORE SERVICES — 4 PILLARS</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">What we deliver</p>
+      <h2 class="t-h2">Four Ways We Engineer Your Databricks Platform</h2>
+    </div>
+    <div class="grid-2" style="gap:24px;">
+
+      <!-- Lakehouse Architecture -->
+      <div class="card">
+        <div style="display:flex; gap:16px; align-items:flex-start;">
+          <div class="icon icon-orange icon-sm" style="margin-bottom:0; flex-shrink:0;">🏗️</div>
+          <div>
+            <h3 class="t-h4 mb-8">Lakehouse Architecture &amp; Modernisation</h3>
+            <p class="t-sm text-muted mb-16">Design and build the Delta Lakehouse that becomes your single source of truth — whether you're migrating from Hadoop, a legacy warehouse, or a chaotic mix of both.</p>
+            <ul class="checklist">
+              <li>Medallion architecture design (Bronze · Silver · Gold)</li>
+              <li>Delta Lake optimisation: OPTIMIZE, VACUUM, Z-Ordering</li>
+              <li>Change Data Capture (CDC) &amp; Auto Loader patterns</li>
+              <li>Cloud cost architecture (AWS, Azure, GCP) &amp; cluster policies</li>
+              <li>Migration from Hadoop, Redshift, Synapse, or legacy DW</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- MLOps & AI Platform -->
+      <div class="card" style="border-color:rgba(255,92,53,0.3); background:#fffaf8;">
+        <div style="display:flex; gap:16px; align-items:flex-start;">
+          <div class="icon icon-sm" style="margin-bottom:0; flex-shrink:0; background:#ede9fe;">🤖</div>
+          <div>
+            <h3 class="t-h4 mb-8">MLOps &amp; AI Platform Engineering <span class="badge badge-ai" style="vertical-align:middle; margin-left:6px;">Core</span></h3>
+            <p class="t-sm text-muted mb-16">Build the ML infrastructure that takes models from notebook experiment to production inference — with governance, monitoring, and retraining built in from day one.</p>
+            <ul class="checklist">
+              <li>MLflow experiment tracking &amp; model registry setup</li>
+              <li>Databricks Feature Store design &amp; feature pipeline engineering</li>
+              <li>Automated model training &amp; retraining pipelines</li>
+              <li>Real-time model serving via Databricks Model Serving</li>
+              <li>Model drift monitoring &amp; automated retraining triggers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Engineering & Pipelines -->
+      <div class="card">
+        <div style="display:flex; gap:16px; align-items:flex-start;">
+          <div class="icon icon-orange icon-sm" style="margin-bottom:0; flex-shrink:0;">⚙️</div>
+          <div>
+            <h3 class="t-h4 mb-8">Data Engineering &amp; Pipeline Operations</h3>
+            <p class="t-sm text-muted mb-16">Reliable, observable, CI-tested pipelines — not artisanal notebooks. We engineer data infrastructure that your team can actually operate and extend without fear.</p>
+            <ul class="checklist">
+              <li>Delta Live Tables (DLT) pipeline design &amp; deployment</li>
+              <li>Structured Streaming for near real-time data processing</li>
+              <li>Orchestration with Databricks Workflows &amp; Apache Airflow</li>
+              <li>Data quality rules, expectations &amp; alerting with DLT</li>
+              <li>DataOps: CI/CD for notebooks, jobs, and DLT pipelines</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- LLMOps & GenAI -->
+      <div class="card" style="border-color:rgba(91,33,182,0.2); background:#fdf8ff;">
+        <div style="display:flex; gap:16px; align-items:flex-start;">
+          <div class="icon icon-sm" style="margin-bottom:0; flex-shrink:0; background:#ede9fe;">🧠</div>
+          <div>
+            <h3 class="t-h4 mb-8">LLMOps &amp; Generative AI Engineering <span class="badge badge-ai" style="vertical-align:middle; margin-left:6px;">NEW</span></h3>
+            <p class="t-sm text-muted mb-16">Move beyond prompt engineering. We build production-grade GenAI systems on Databricks — RAG pipelines, fine-tuned domain models, and LLM cost governance that keeps AI economically viable.</p>
+            <ul class="checklist">
+              <li>RAG pipeline design with Databricks Vector Search</li>
+              <li>Foundation model fine-tuning on proprietary data</li>
+              <li>LLM inference serving with Mosaic AI Model Serving</li>
+              <li>AI Gateway for cost control, rate limiting &amp; routing</li>
+              <li>Evaluation frameworks &amp; LLM output quality monitoring</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 07 AI CAPABILITIES DEEP-DIVE -->
+<section class="s-ai relative py-md">
+  <span class="wf-label">07 · AI CAPABILITIES — MOSAIC AI + LLMOPS</span>
+  <div class="container">
+    <div class="section-header" style="margin-bottom:40px;">
+      <p class="t-eyebrow" style="color:#fdba74;">AI-native data platform</p>
+      <h2 class="t-h2 text-white">Databricks + AI: The Platform Every AI Team Needs</h2>
+      <p class="t-body text-light mt-12">Databricks has evolved from a data engineering tool into the leading unified AI platform. Mosaic AI, Vector Search, and the AI Gateway mean your data and AI workloads share the same governed platform — no data movement, no silos, no surprises.</p>
+    </div>
+    <div class="grid-3" style="gap:24px;">
+      <div class="card-dark">
+        <div style="font-size:32px; margin-bottom:16px;">🔍</div>
+        <h3 class="t-h4 text-white mb-8">Vector Search &amp; RAG</h3>
+        <p class="t-sm text-light mb-16">Build retrieval-augmented generation systems that query your proprietary data — governed, versioned, and served at production scale from the same platform.</p>
+        <ul class="checklist checklist-dark">
+          <li>Managed vector index on Delta tables</li>
+          <li>Hybrid search (semantic + keyword + metadata)</li>
+          <li>RAG pipeline evaluation with MLflow</li>
+          <li>Online / offline feature consistency for embeddings</li>
+        </ul>
+      </div>
+      <div class="card-dark">
+        <div style="font-size:32px; margin-bottom:16px;">📊</div>
+        <h3 class="t-h4 text-white mb-8">MLflow &amp; Experiment Governance</h3>
+        <p class="t-sm text-light mb-16">Full ML lifecycle management — from experiment tracking through model registration, staging, production promotion, and automated retraining.</p>
+        <ul class="checklist checklist-dark">
+          <li>Centralised model registry with approval workflows</li>
+          <li>Experiment comparison &amp; parameter logging</li>
+          <li>A/B model testing &amp; traffic splitting</li>
+          <li>Lineage from raw data to deployed model</li>
+        </ul>
+      </div>
+      <div class="card-dark">
+        <div style="font-size:32px; margin-bottom:16px;">🛡️</div>
+        <h3 class="t-h4 text-white mb-8">Unity Catalog &amp; AI Governance</h3>
+        <p class="t-sm text-light mb-16">The only governance layer that spans tables, files, models, dashboards, and AI agents — providing a single audit trail for every data and AI asset your organisation owns.</p>
+        <ul class="checklist checklist-dark">
+          <li>Column-level security &amp; row-level filters</li>
+          <li>Data &amp; model lineage across all compute</li>
+          <li>AI asset discovery &amp; classification</li>
+          <li>Audit logs for compliance &amp; GDPR/CCPA readiness</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-orange mt-32" style="text-align:center; padding:28px;">
+      <p class="t-sm text-orange"><strong>Decision Foundry has MLOps and LLMOps practices built on Databricks.</strong> We've deployed production RAG systems, fine-tuned domain models, and built AI Gateways for clients in media, healthcare, and retail — using Databricks as the unified AI platform.</p>
+    </div>
+    <div class="wf-note mt-16">↳ Add Databricks Partner Tier badge. Highlight MLOps & LLMOps certifications when available.</div>
+  </div>
+</section>
+
+<!-- 08 TECH STACK -->
+<section class="s-stack relative py-md">
+  <span class="wf-label">08 · TECHNOLOGY ECOSYSTEM</span>
+  <div class="container">
+    <div class="section-header" style="margin-bottom:40px;">
+      <p class="t-eyebrow">Our ecosystem</p>
+      <h2 class="t-h2">The Full Stack That Surrounds Your Databricks Platform</h2>
+    </div>
+    <div style="margin-bottom:32px;">
+      <p class="t-xs text-muted mb-16" style="font-weight:700; letter-spacing:1px; text-transform:uppercase;">Databricks Capabilities We Deploy</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <div class="logo-pill">Delta Lake</div>
+        <div class="logo-pill">Delta Live Tables</div>
+        <div class="logo-pill">Unity Catalog</div>
+        <div class="logo-pill">MLflow</div>
+        <div class="logo-pill">Mosaic AI</div>
+        <div class="logo-pill">Vector Search</div>
+        <div class="logo-pill">Model Serving</div>
+        <div class="logo-pill">AI Gateway</div>
+      </div>
+    </div>
+    <div style="margin-bottom:32px;">
+      <p class="t-xs text-muted mb-16" style="font-weight:700; letter-spacing:1px; text-transform:uppercase;">Ingestion &amp; Pipeline Tools</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <div class="logo-pill">Fivetran</div>
+        <div class="logo-pill">dbt Core / Cloud</div>
+        <div class="logo-pill">Apache Kafka</div>
+        <div class="logo-pill">Apache Airflow</div>
+        <div class="logo-pill">Debezium (CDC)</div>
+        <div class="logo-pill">Airbyte</div>
+      </div>
+    </div>
+    <div style="margin-bottom:32px;">
+      <p class="t-xs text-muted mb-16" style="font-weight:700; letter-spacing:1px; text-transform:uppercase;">Cloud &amp; Infrastructure</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <div class="logo-pill">AWS (EMR, S3, Glue)</div>
+        <div class="logo-pill">Azure (ADLS, Synapse)</div>
+        <div class="logo-pill">GCP (BigQuery, GCS)</div>
+        <div class="logo-pill">Terraform</div>
+        <div class="logo-pill">GitHub Actions</div>
+      </div>
+    </div>
+    <div>
+      <p class="t-xs text-muted mb-16" style="font-weight:700; letter-spacing:1px; text-transform:uppercase;">BI &amp; Downstream Consumers</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <div class="logo-pill">Tableau</div>
+        <div class="logo-pill">Power BI</div>
+        <div class="logo-pill">Salesforce</div>
+        <div class="logo-pill">Snowflake (federation)</div>
+        <div class="logo-pill">dbt Semantic Layer</div>
+      </div>
+    </div>
+    <div class="wf-note mt-24">↳ Final: partner logos in SVG. Highlight Databricks Partner tier badge.</div>
+  </div>
+</section>
+
+<!-- 09 PROCESS -->
+<section class="s-process relative py-md">
+  <span class="wf-label">09 · ENGAGEMENT PROCESS</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">How we work</p>
+      <h2 class="t-h2">From Fragmented Data to AI-Ready Lakehouse in Weeks</h2>
+    </div>
+    <div class="step-row mb-48">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-connector"></div>
+        <h4 class="t-h4 mb-8">Lakehouse Assessment</h4>
+        <p class="t-sm text-muted">Audit your current data architecture: pipeline reliability, governance gaps, ML readiness, and cost efficiency. Deliver a prioritised modernisation roadmap.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-connector"></div>
+        <h4 class="t-h4 mb-8">Architecture Design</h4>
+        <p class="t-sm text-muted">Co-design the Lakehouse architecture — medallion layers, ingestion patterns, Unity Catalog taxonomy, and AI platform requirements — with your engineering and data teams.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-connector"></div>
+        <h4 class="t-h4 mb-8">Platform Build &amp; Migration</h4>
+        <p class="t-sm text-muted">Delta Lake tables, DLT pipelines, Unity Catalog configuration, and MLflow setup — built in sprint cycles, tested with data quality expectations before promotion to Gold.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-connector"></div>
+        <h4 class="t-h4 mb-8">AI Layer Activation</h4>
+        <p class="t-sm text-muted">Feature Store population, ML model deployment, RAG pipeline setup, and AI Gateway configuration — turning your governed Lakehouse into an AI production environment.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <h4 class="t-h4 mb-8">Operate &amp; Optimise</h4>
+        <p class="t-sm text-muted">DataOps runbooks, cluster cost policies, model monitoring dashboards, and quarterly platform reviews — so your team owns the platform with confidence.</p>
+      </div>
+    </div>
+    <div class="card-orange text-center" style="padding:28px;">
+      <p class="t-sm text-orange">First production pipelines in <strong>4–6 weeks</strong>. Full Lakehouse with Unity Catalog: <strong>10–18 weeks</strong>. ML models in production: <strong>12–20 weeks</strong>. Platform operations &amp; DataOps support available ongoing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 CASE STUDY -->
+<section class="s-case relative py-md">
+  <span class="wf-label">10 · CASE STUDY</span>
+  <div class="container">
+    <div class="grid-2" style="gap:56px; align-items:center;">
+      <div>
+        <span class="badge badge-orange mb-16" style="display:inline-block;">Case Study · Healthcare &amp; Life Sciences</span>
+        <h2 class="t-h2 text-white mb-16">Pharma Company Consolidates 12 Data Sources and Ships ML Models 4× Faster on Databricks</h2>
+        <p class="t-sm text-light mb-24">A global pharmaceutical client had 12 disconnected data systems, hand-coded ETL running on bare-metal servers, and an ML team spending 70% of their time on data preparation rather than model development. We migrated their entire data platform to a Databricks Lakehouse on Azure, implemented Unity Catalog for GDPR/HIPAA compliance, deployed Delta Live Tables for automated pipeline quality, and built an MLflow-based model registry. ML training cycles dropped from 3 weeks to 4 days.</p>
+        <div class="grid-2" style="gap:20px; margin-bottom:28px;">
+          <div>
+            <div class="stat-big">4×</div>
+            <p class="t-sm text-light mt-8">Faster ML model training-to-production cycles</p>
+          </div>
+          <div>
+            <div class="stat-big">90%</div>
+            <p class="t-sm text-light mt-8">Reduction in pipeline failures vs. previous ETL</p>
+          </div>
+          <div>
+            <div class="stat-big">12→1</div>
+            <p class="t-sm text-light mt-8">Data systems consolidated into one Lakehouse</p>
+          </div>
+          <div>
+            <div class="stat-big">GDPR</div>
+            <p class="t-sm text-light mt-8">Full compliance achieved via Unity Catalog lineage &amp; controls</p>
+          </div>
+        </div>
+        <a class="btn btn-primary btn-sm">Read Full Case Study →</a>
+      </div>
+      <div>
+        <div class="wf-img" style="height:280px; border-radius:12px; margin-bottom:16px;">Before/After architecture diagram<br><span style="font-size:10px;">(12 siloed systems → Medallion Lakehouse on Azure Databricks)</span></div>
+        <div class="wf-img" style="height:100px; border-radius:12px;">ML pipeline timeline — before vs. after (weeks → days)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 OUTCOMES -->
+<section class="s-outcomes relative py-md">
+  <span class="wf-label">11 · OUTCOMES</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">What to expect</p>
+      <h2 class="t-h2">The Business Impact of an AI-Ready Lakehouse</h2>
+    </div>
+    <div class="grid-4">
+      <div class="card text-center">
+        <div style="font-size:40px; font-weight:800; color:var(--orange-mid); line-height:1; margin-bottom:8px;">4×</div>
+        <p class="t-sm text-muted">Faster ML model development and deployment cycles with Feature Store and MLflow</p>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:40px; font-weight:800; color:var(--orange-mid); line-height:1; margin-bottom:8px;">90%</div>
+        <p class="t-sm text-muted">Reduction in pipeline failures using Delta Live Tables quality checks</p>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:40px; font-weight:800; color:var(--orange-mid); line-height:1; margin-bottom:8px;">40%</div>
+        <p class="t-sm text-muted">Typical reduction in cloud data infrastructure costs through cluster optimisation</p>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:40px; font-weight:800; color:var(--orange-mid); line-height:1; margin-bottom:8px;">One</div>
+        <p class="t-sm text-muted">Unified governance layer for all data, models, and AI assets via Unity Catalog</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 ENGAGEMENT OPTIONS -->
+<section class="s-services relative py-md" style="background:var(--light-bg);">
+  <span class="wf-label">12 · ENGAGEMENT OPTIONS / STARTER PACKAGES</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">Get started</p>
+      <h2 class="t-h2">Engagement Options</h2>
+    </div>
+    <div class="grid-3" style="gap:24px;">
+      <div class="card">
+        <h3 class="t-h4 mb-8">Databricks Health Check</h3>
+        <p class="t-xs text-muted mb-12" style="text-transform:uppercase; letter-spacing:1px;">2 Weeks · Fixed Fee</p>
+        <p class="t-sm text-muted mb-16">Full audit of your current data platform: pipeline reliability, governance gaps, AI readiness, and cost efficiency. Deliverable: prioritised modernisation roadmap.</p>
+        <ul class="checklist">
+          <li>Pipeline reliability &amp; failure root cause analysis</li>
+          <li>Unity Catalog &amp; governance readiness</li>
+          <li>MLOps &amp; AI platform maturity assessment</li>
+          <li>Cost optimisation opportunity identification</li>
+        </ul>
+        <a class="btn btn-outline btn-sm mt-24">Request Health Check</a>
+      </div>
+      <div class="card" style="border-color:var(--orange); border-width:2px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <h3 class="t-h4">Lakehouse Migration Sprint</h3>
+          <span class="badge badge-ai">Most Popular</span>
+        </div>
+        <p class="t-xs text-muted mb-12" style="text-transform:uppercase; letter-spacing:1px;">6–12 Weeks · Sprint-Based</p>
+        <p class="t-sm text-muted mb-16">End-to-end Delta Lakehouse build — medallion architecture, DLT pipelines, Unity Catalog, and initial ML platform setup. From design to production-ready.</p>
+        <ul class="checklist">
+          <li>Medallion architecture design &amp; implementation</li>
+          <li>Delta Live Tables pipeline build &amp; testing</li>
+          <li>Unity Catalog setup &amp; governance taxonomy</li>
+          <li>MLflow &amp; Feature Store initial configuration</li>
+          <li>DataOps runbooks &amp; team enablement</li>
+        </ul>
+        <a class="btn btn-primary btn-sm mt-24">Start a Sprint</a>
+      </div>
+      <div class="card">
+        <h3 class="t-h4 mb-8">AI Platform Engineering &amp; Managed Ops</h3>
+        <p class="t-xs text-muted mb-12" style="text-transform:uppercase; letter-spacing:1px;">Ongoing · Retainer</p>
+        <p class="t-sm text-muted mb-16">Embedded Databricks expertise for continuous platform evolution — new ML use cases, LLMOps infrastructure, cost governance, and production model management.</p>
+        <ul class="checklist">
+          <li>Dedicated data engineers &amp; ML engineers</li>
+          <li>Production model monitoring &amp; retraining</li>
+          <li>LLMOps &amp; RAG pipeline expansion</li>
+          <li>Monthly platform cost &amp; performance reviews</li>
+        </ul>
+        <a class="btn btn-outline btn-sm mt-24">Explore Managed Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 RELATED SERVICES -->
+<section class="s-related relative py-md">
+  <span class="wf-label">13 · RELATED SERVICES</span>
+  <div class="container">
+    <div class="section-header" style="margin-bottom:36px;">
+      <p class="t-eyebrow">The full picture</p>
+      <h2 class="t-h2">Databricks Powers the Intelligence Layer. Here's What It Feeds.</h2>
+    </div>
+    <div class="grid-3">
+      <a href="tableau.html" class="card" style="text-decoration:none; display:block;">
+        <div class="icon icon-sm" style="background:#dbeafe; margin-bottom:12px;">📊</div>
+        <h3 class="t-h4 mb-8">Tableau Analytics</h3>
+        <p class="t-sm text-muted">Your Databricks Gold tables power Tableau's AI-driven dashboards. We connect the two platforms with certified data sources, semantic layers, and Tableau Pulse alerts.</p>
+        <p class="t-sm mt-12" style="color:var(--orange-mid); font-weight:700;">Explore →</p>
+      </a>
+      <a href="data-unification.html" class="card" style="text-decoration:none; display:block;">
+        <div class="icon icon-sm" style="background:#ede9fe; margin-bottom:12px;">🔀</div>
+        <h3 class="t-h4 mb-8">Data Unification</h3>
+        <p class="t-sm text-muted">Databricks is the engine of your unification strategy — breaking down data silos and building the single source of truth that every downstream system depends on.</p>
+        <p class="t-sm mt-12" style="color:var(--orange-mid); font-weight:700;">Explore →</p>
+      </a>
+      <a href="ai-strategy-consulting.html" class="card" style="text-decoration:none; display:block;">
+        <div class="icon icon-sm" style="background:#d1fae5; margin-bottom:12px;">🎯</div>
+        <h3 class="t-h4 mb-8">AI Strategy Consulting</h3>
+        <p class="t-sm text-muted">Not sure where to start with AI? We help you build the roadmap — prioritising AI use cases, choosing the right stack, and designing the governance model before you build anything.</p>
+        <p class="t-sm mt-12" style="color:var(--orange-mid); font-weight:700;">Explore →</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 14 CTA BAND -->
+<section class="s-cta relative py-md">
+  <span class="wf-label">14 · CTA BAND</span>
+  <div class="container text-center">
+    <h2 class="t-h2 text-white mb-16">Ready to Build the Data Foundation Your AI Deserves?</h2>
+    <p class="t-body text-white mb-32" style="opacity:0.85; max-width:560px; margin-left:auto; margin-right:auto;">Start with a free 2-week Databricks Health Check. We'll audit your current architecture, identify your highest-value modernisation opportunities, and show you a clear path to a production-ready AI platform.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a class="btn" style="background:#fff; color:var(--orange-mid); font-weight:800;">Book a Free Databricks Assessment</a>
+      <a class="btn btn-secondary">See Reference Architectures</a>
+    </div>
+    <div class="wf-note mt-24" style="display:inline-block;">↳ Free · 2-week engagement. "Architectures" → reference architecture PDF or interactive diagram gallery.</div>
+  </div>
+</section>
+
+<!-- 15 FOOTER -->
+<section class="s-footer relative">
+  <div class="wf-label">15 · Footer (shared component)</div>
+  <div class="container" style="padding-top:56px; padding-bottom:40px;">
+    <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr; gap:40px; margin-bottom:48px;">
+      <div>
+        <div style="font-size:18px; font-weight:800; color:#fff; margin-bottom:12px;">Decision Foundry</div>
+        <p class="t-sm" style="color:rgba(255,255,255,0.5); max-width:280px; margin-bottom:20px;">AI-native data intelligence for enterprises that can't afford to wait.</p>
+      </div>
+      <div>
+        <div class="t-xs" style="color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Services</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);"><a href="data-foundation.html" style="color:rgba(255,255,255,0.6); text-decoration:none;">Data Foundation</a></li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);"><a href="data-unification.html" style="color:rgba(255,255,255,0.6); text-decoration:none;">Data Unification</a></li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);"><a href="data-activation.html" style="color:rgba(255,255,255,0.6); text-decoration:none;">Data Activation</a></li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);"><a href="salesforce-services.html" style="color:rgba(255,255,255,0.6);text-decoration:none;">Salesforce Services</a></li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);"><a href="tableau.html" style="color:rgba(255,255,255,0.6);text-decoration:none;">Tableau</a></li>
+          <li class="t-sm" style="color:#fdba74; font-weight:700;"><a href="databricks.html" style="color:#fdba74; text-decoration:none;">Databricks ●</a></li>
+          <li class="t-sm" style="color:var(--accent);"><a href="ai-strategy-consulting.html" style="color:var(--accent);text-decoration:none;">AI Strategy Consulting ✦</a></li>
+          <li class="t-sm" style="color:var(--accent);"><a href="agentic-workflow.html" style="color:var(--accent);text-decoration:none;">Agentic Workflow Design ✦</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="t-xs" style="color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Company</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">About Us</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Leadership</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Case Studies</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Careers</li>
+        </ul>
+      </div>
+      <div>
+        <div class="t-xs" style="color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Resources</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Blog</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Webinars</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Podcasts</li>
+        </ul>
+      </div>
+      <div>
+        <div class="t-xs" style="color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Contact</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">New York</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Ontario</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Bangalore</li>
+          <li class="t-sm" style="color:var(--accent); margin-top:8px;">sales@decisionfoundry.com</li>
+        </ul>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:24px; display:flex; justify-content:space-between; align-items:center;">
+      <span class="t-xs" style="color:rgba(255,255,255,0.35);">© 2026 Decision Foundry. All rights reserved.</span>
+      <div style="display:flex; gap:24px;">
+        <span class="t-xs" style="color:rgba(255,255,255,0.35);">Privacy Policy</span>
+        <span class="t-xs" style="color:rgba(255,255,255,0.35);">Terms of Service</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="background:#fff3ee; border-top:3px solid #ff5c35; padding:24px 32px; font-size:13px; color:#333;">
+  <strong>Wireframe Section Index:</strong>
+  01 Nav · 02 Breadcrumb · 03 Hero + Lakehouse Architecture Mockup · 04 Trust Metrics · 05 The Challenge (Fragmented vs. AI-Ready) · 06 Core Services (4) · 07 AI Capabilities Deep-Dive · 08 Tech Ecosystem · 09 Process · 10 Case Study · 11 Outcomes · 12 Engagement Options · 13 Related Services · 14 CTA · 15 Footer
+  <br><br>
+  <strong>Navigation:</strong>
+  <a href="tableau.html" style="color:#ff5c35;">← Tableau</a> ·
+  <a href="homepage.html" style="color:#ff5c35;">Homepage</a> ·
+  <a href="data-unification.html" style="color:#ff5c35;">Data Unification →</a>
+</div>
+
+</body>
+</html>

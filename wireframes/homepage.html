@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe — Decision Foundry Homepage</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #eaeaea; color: #333; }
+
+    /* ── Wireframe annotation system ── */
+    .wf-label {
+      position: absolute; top: 10px; left: 10px;
+      background: #555; color: #fff; font-size: 9px; font-weight: 700;
+      padding: 2px 7px; border-radius: 2px; letter-spacing: 1px;
+      text-transform: uppercase; pointer-events: none; z-index: 10;
+    }
+    .wf-note {
+      display: inline-block; background: #fff8dc; border: 1px solid #f0c040;
+      color: #7a5c00; font-size: 10px; padding: 3px 8px; border-radius: 3px;
+      margin-top: 6px;
+    }
+    .wf-img {
+      background: #d4d4d4; border: 2px dashed #bbb;
+      display: flex; align-items: center; justify-content: center;
+      color: #999; font-size: 12px; font-style: italic;
+    }
+    .wf-redline {
+      position: absolute; right: 12px; top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,80,80,0.08); border: 1px dashed #f77;
+      color: #c00; font-size: 10px; padding: 4px 8px; border-radius: 3px;
+      pointer-events: none; white-space: nowrap;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .flex-row { display: flex; align-items: center; gap: 16px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; }
+    .flex-center { display: flex; align-items: center; justify-content: center; }
+    .text-center { text-align: center; }
+    .relative { position: relative; }
+
+    /* ── Colours ── */
+    :root {
+      --navy: #1b1f3a;
+      --navy-mid: #252a4a;
+      --accent: #4da6ff;
+      --accent2: #7c5cfc;
+      --light-bg: #f7f8fc;
+      --border: #e0e3ec;
+      --text: #1e2130;
+      --muted: #6b7280;
+    }
+
+    /* ── Typography ── */
+    .t-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .t-h1 { font-size: 52px; font-weight: 800; line-height: 1.15; }
+    .t-h2 { font-size: 36px; font-weight: 700; line-height: 1.25; }
+    .t-h3 { font-size: 22px; font-weight: 700; }
+    .t-h4 { font-size: 16px; font-weight: 700; }
+    .t-body { font-size: 16px; line-height: 1.65; }
+    .t-sm { font-size: 14px; line-height: 1.6; }
+    .t-xs { font-size: 12px; }
+    .text-white { color: #fff; }
+    .text-light { color: rgba(255,255,255,0.72); }
+    .text-muted { color: var(--muted); }
+    .text-accent { color: var(--accent); }
+
+    /* ── Spacing ── */
+    .py-xs { padding-top: 20px; padding-bottom: 20px; }
+    .py-sm { padding-top: 40px; padding-bottom: 40px; }
+    .py-md { padding-top: 64px; padding-bottom: 64px; }
+    .py-lg { padding-top: 96px; padding-bottom: 96px; }
+    .mt-4 { margin-top: 4px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mt-32 { margin-top: 32px; }
+    .mb-8 { margin-bottom: 8px; }
+    .mb-16 { margin-bottom: 16px; }
+    .mb-32 { margin-bottom: 32px; }
+    .mb-48 { margin-bottom: 48px; }
+
+    /* ── Buttons ── */
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; font-size: 15px; font-weight: 700; border-radius: 6px; cursor: pointer; border: none; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: transparent; border: 2px solid rgba(255,255,255,0.45); color: #fff; }
+    .btn-outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+    .btn-sm { padding: 9px 18px; font-size: 13px; }
+
+    /* ── Cards ── */
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 28px; }
+    .card-dark { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 28px; }
+    .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+    /* ── Icon boxes ── */
+    .icon { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 16px; flex-shrink: 0; }
+    .icon-blue { background: #dbeafe; }
+    .icon-purple { background: #ede9fe; }
+    .icon-green { background: #d1fae5; }
+    .icon-dark { background: rgba(77,166,255,0.15); }
+
+    /* ── Tags / badges ── */
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; }
+    .badge-new { background: #d1fae5; color: #065f46; }
+    .badge-purple { background: #ede9fe; color: #5b21b6; }
+
+    /* ── Section header ── */
+    .section-header { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+
+    /* ── Divider ── */
+    .divider { height: 1px; background: var(--border); }
+
+    /* ── Logo strip placeholder ── */
+    .logo-pill { background: #e8e8e8; border: 1px solid #d0d0d0; border-radius: 6px; padding: 10px 22px; font-size: 12px; font-weight: 700; color: #aaa; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+
+    /* ── Stat block ── */
+    .stat-val { font-size: 52px; font-weight: 800; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 6px; }
+
+    /* ── Step indicator ── */
+    .step-dot { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-line { flex: 1; height: 2px; background: var(--border); }
+
+    /* ── Quote ── */
+    .quote-bar { border-left: 4px solid var(--accent); padding-left: 20px; }
+
+    /* ── Page meta bar ── */
+    .page-meta {
+      background: #2a2f52; color: rgba(255,255,255,0.5);
+      font-size: 11px; text-align: center; padding: 6px;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+
+    /* ── Sections ── */
+    section { position: relative; }
+    .s-nav    { background: #fff; box-shadow: 0 1px 0 var(--border); position: sticky; top: 0; z-index: 100; }
+    .s-hero   { background: var(--navy); }
+    .s-trust  { background: #fff; border-bottom: 1px solid var(--border); }
+    .s-pillars { background: var(--light-bg); }
+    .s-new-services { background: var(--navy-mid); }
+    .s-agents  { background: #fff; }
+    .s-numbers { background: var(--navy); }
+    .s-industries { background: var(--light-bg); }
+    .s-casestudy { background: #eef2ff; }
+    .s-thought { background: #fff; }
+    .s-partners { background: #fff; border-top: 1px solid var(--border); }
+    .partner-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; transition: box-shadow 0.2s; }
+    .partner-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .partner-logo-box { width: 100%; height: 52px; background: #f3f4f6; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #aaa; border: 1px dashed #ddd; }
+    .partner-tier { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+    .tier-premier { background: #fef9c3; color: #854d0e; }
+    .tier-certified { background: #dbeafe; color: #1e40af; }
+    .tier-partner  { background: #f3f4f6; color: #374151; }
+    .cert-card { background: var(--light-bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; display: flex; align-items: center; gap: 16px; }
+    .cert-icon { width: 52px; height: 52px; border-radius: 10px; background: #fff; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+    .s-footer-cta { background: var(--accent2); }
+    .s-footer { background: #111827; }
+
+    /* ── Misc ── */
+    .arrow { font-size: 18px; }
+    .cert-badge { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 6px 14px; font-size: 11px; color: rgba(255,255,255,0.7); display: inline-flex; align-items: center; gap: 6px; }
+    .nav-link { font-size: 14px; font-weight: 600; color: #333; text-decoration: none; padding: 0 2px; cursor: pointer; }
+    .nav-dropdown { font-size: 13px; color: var(--muted); }
+
+    /* ── Dropdown nav ── */
+    .nav-item { position: relative; }
+    .nav-item .dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+      padding: 16px;
+      min-width: 560px;
+      z-index: 200;
+    }
+    .nav-item:hover .dropdown { display: block; }
+    .dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .dropdown-col-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); padding: 8px 10px 4px; }
+    .dropdown-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 10px; border-radius: 6px;
+      text-decoration: none; color: var(--text);
+      font-size: 13px; font-weight: 600;
+      transition: background 0.12s;
+    }
+    .dropdown-link:hover { background: var(--light-bg); }
+    .dropdown-link .dl-icon { font-size: 16px; width: 28px; height: 28px; border-radius: 6px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .dropdown-link .dl-desc { font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 1px; }
+    .dropdown-divider { height: 1px; background: var(--border); margin: 8px 0; grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+
+<!-- PAGE META -->
+<div class="page-meta">Wireframe · Decision Foundry · Homepage · v1.2 · 2026-02-18 · Updated: Data Monetisation → Decision Intelligence</div>
+
+<!-- ═══════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════ -->
+<section class="s-nav relative">
+  <div class="wf-label">01 · Navigation</div>
+  <div class="container py-xs">
+    <div class="flex-between">
+      <!-- Logo -->
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="wf-img" style="width:36px;height:36px;border-radius:6px;"></div>
+        <span style="font-size:18px; font-weight:800; color:var(--navy);">Decision Foundry</span>
+      </div>
+
+      <!-- Nav links -->
+      <nav style="display:flex; align-items:center; gap:32px;">
+
+        <!-- Services mega-dropdown -->
+        <div class="nav-item">
+          <span class="nav-link" style="cursor:default;">Services ▾</span>
+          <div class="dropdown">
+            <div class="dropdown-grid">
+              <!-- Left col: Data Services -->
+              <div>
+                <div class="dropdown-col-label">Data Services</div>
+                <a href="data-foundation.html" class="dropdown-link">
+                  <div class="dl-icon" style="background:#dbeafe;">🏗️</div>
+                  <div><div>Data Foundation</div><div class="dl-desc">Taxonomy, architecture, governance</div></div>
+                </a>
+                <a href="data-unification.html" class="dropdown-link">
+                  <div class="dl-icon" style="background:#ede9fe;">🔀</div>
+                  <div><div>Data Unification</div><div class="dl-desc">Pipelines, MLOps, LLMOps</div></div>
+                </a>
+                <a href="data-activation.html" class="dropdown-link">
+                  <div class="dl-icon" style="background:#d1fae5;">⚡</div>
+                  <div><div>Data Activation</div><div class="dl-desc">BI, agentic AI, measurement</div></div>
+                </a>
+                <div class="dropdown-divider" style="grid-column:unset;"></div>
+                <div class="dropdown-col-label">Technology Partners</div>
+                <a href="tableau.html" class="dropdown-link">
+                  <div class="dl-icon" style="background:#dbeafe;">📊</div>
+                  <div><div>Tableau</div><div class="dl-desc">AI dashboards, Pulse, embedded analytics</div></div>
+                </a>
+                <a href="databricks.html" class="dropdown-link">
+                  <div class="dl-icon" style="background:#fff3e0;">🧱</div>
+                  <div><div>Databricks</div><div class="dl-desc">Lakehouse, MLOps, LLMOps, Unity Catalog</div></div>
+                </a>
+              </div>
+              <!-- Right col: Salesforce + New Services -->
+              <div>
+                <div class="dropdown-col-label">Salesforce</div>
+                <a href="salesforce-services.html" class="dropdown-link">
+                  <div class="dl-icon" style="background:#dbeafe;">☁️</div>
+                  <div><div>Salesforce Overview</div><div class="dl-desc">Full Salesforce suite</div></div>
+                </a>
+                <a href="salesforce-sales-service-cloud.html" class="dropdown-link">
+                  <div class="dl-icon" style="background:#e0f2fe;">💼</div>
+                  <div><div>Sales &amp; Service Cloud</div><div class="dl-desc">CRM, CPQ, Experience Cloud</div></div>
+                </a>
+                <a href="salesforce-marketing-cloud.html" class="dropdown-link">
+                  <div class="dl-icon" style="background:#e0f2fe;">📣</div>
+                  <div><div>Marketing Cloud</div><div class="dl-desc">Engagement, Intelligence, Pardot</div></div>
+                </a>
+                <a href="salesforce-data-cloud.html" class="dropdown-link">
+                  <div class="dl-icon" style="background:#ede9fe;">🤖</div>
+                  <div><div>Data Cloud &amp; Agentforce</div><div class="dl-desc">Unified profiles, AI agents</div></div>
+                </a>
+                <div class="dropdown-divider" style="grid-column:unset;"></div>
+                <div class="dropdown-col-label">New in 2026 ✦</div>
+                <a href="ai-strategy-consulting.html" class="dropdown-link">
+                  <div class="dl-icon" style="background:#ede9fe;">🎯</div>
+                  <div><div>AI Strategy Consulting</div><div class="dl-desc">Roadmap, readiness, governance</div></div>
+                </a>
+                <a href="agentic-workflow.html" class="dropdown-link">
+                  <div class="dl-icon" style="background:#d1fae5;">🤖</div>
+                  <div><div>Agentic Workflow Design</div><div class="dl-desc">Multi-step AI agent systems</div></div>
+                </a>
+                <a href="decision-intelligence.html" class="dropdown-link">
+                  <div class="dl-icon" style="background:#dbeafe;">🧠</div>
+                  <div><div>Decision Intelligence</div><div class="dl-desc">AI-driven insight systems</div></div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <span class="nav-link" style="cursor:default;">AI Agents ▾</span>
+        <span class="nav-link" style="cursor:default;">Industries ▾</span>
+        <span class="nav-link" style="cursor:default;">Case Studies</span>
+        <span class="nav-link" style="cursor:default;">Resources ▾</span>
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+
+      <!-- CTA -->
+      <div style="display:flex; gap:12px; align-items:center;">
+        <span class="nav-link" style="color:var(--accent);">+1 646 396 0346</span>
+        <a class="btn btn-primary btn-sm">Book a Consultation</a>
+      </div>
+    </div>
+  </div>
+  <div class="wf-note" style="display:block; text-align:center; margin:-6px 0 0; font-size:10px; background:none; border:none; color:#aaa; padding-bottom:4px;">
+    ↳ Mega-menu on hover for Services, AI Agents, Industries, Resources — sticky on scroll
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════ -->
+<section class="s-hero relative">
+  <div class="wf-label">02 · Hero</div>
+  <div class="container py-lg">
+    <div class="grid-2" style="align-items:center; gap:64px;">
+
+      <!-- Left: Copy -->
+      <div>
+        <div class="t-eyebrow">AI-Native Data Intelligence</div>
+        <h1 class="t-h1 text-white" style="margin-bottom:24px;">
+          Connect data.<br>
+          Accelerate decisions.<br>
+          <span class="text-accent">Outpace everyone.</span>
+        </h1>
+        <p class="t-body text-light" style="max-width:500px; margin-bottom:36px;">
+          Decision Foundry helps enterprises unify fragmented data, modernise legacy systems, and deploy AI agents that actually work — with 20+ years of expertise and 700+ projects delivered.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex-row" style="gap:16px; margin-bottom:40px;">
+          <a class="btn btn-primary">Book a Consultation →</a>
+          <a class="btn btn-secondary">Explore Services</a>
+        </div>
+
+        <!-- Trust signals under CTA -->
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <span class="cert-badge">★ Salesforce Premier Partner</span>
+          <span class="cert-badge">✔ Great Place to Work 2025</span>
+          <span class="cert-badge">125+ Certified Experts</span>
+        </div>
+      </div>
+
+      <!-- Right: Visual placeholder -->
+      <div>
+        <div class="wf-img" style="height:420px; border-radius:16px; flex-direction:column; gap:8px;">
+          <span style="font-size:28px;">📊</span>
+          <span>Hero visual / animated dashboard preview</span>
+          <span style="font-size:11px; color:#bbb;">Suggestion: short looping video or abstract data viz</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TRUST BAR — Client logos
+══════════════════════════════════════════════════ -->
+<section class="s-trust relative">
+  <div class="wf-label">03 · Client Trust Bar</div>
+  <div class="container py-xs">
+    <p class="t-xs text-muted text-center" style="margin-bottom:14px; letter-spacing:1px; text-transform:uppercase;">Trusted by leading enterprises</p>
+    <div style="display:flex; align-items:center; justify-content:center; gap:32px; flex-wrap:wrap;">
+      <div class="logo-pill">PepsiCo</div>
+      <div class="logo-pill">Johnson &amp; Johnson</div>
+      <div class="logo-pill">Activision Blizzard</div>
+      <div class="logo-pill">Unisys</div>
+      <div class="logo-pill">Salesforce</div>
+      <div class="logo-pill">+ NBA Franchise</div>
+    </div>
+    <div class="wf-note text-center" style="display:block; margin-top:10px;">↳ Grayscale logos, fade-in on scroll</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SERVICE PILLARS
+══════════════════════════════════════════════════ -->
+<section class="s-pillars relative">
+  <div class="wf-label">04 · Service Pillars</div>
+  <div class="container py-md">
+    <div class="section-header">
+      <div class="t-eyebrow">What we do</div>
+      <h2 class="t-h2">End-to-end data &amp; AI services</h2>
+      <p class="t-body text-muted mt-12">From raw data to decisive action — we cover every layer of the modern data stack.</p>
+    </div>
+
+    <div class="grid-3" style="gap:24px;">
+
+      <!-- Pillar 1 -->
+      <div class="card">
+        <div class="icon icon-blue">🏗️</div>
+        <h3 class="t-h4 mb-8">Data Foundation</h3>
+        <p class="t-sm text-muted mb-16">Campaign taxonomy, tag implementation, data architecture, governance, and tech stack consulting.</p>
+        <ul style="list-style:none; font-size:13px; color:var(--muted);">
+          <li style="padding:4px 0; border-bottom:1px solid #f0f0f0;">→ Campaign Taxonomy</li>
+          <li style="padding:4px 0; border-bottom:1px solid #f0f0f0;">→ Data Architecture</li>
+          <li style="padding:4px 0; border-bottom:1px solid #f0f0f0;">→ Security &amp; Governance</li>
+          <li style="padding:4px 0;">→ Tech Stack Consulting</li>
+        </ul>
+        <a href="data-foundation.html" class="btn btn-outline btn-sm" style="margin-top:20px;">Explore →</a>
+      </div>
+
+      <!-- Pillar 2 -->
+      <div class="card">
+        <div class="icon icon-purple">🔀</div>
+        <h3 class="t-h4 mb-8">Data Unification</h3>
+        <p class="t-sm text-muted mb-16">Pipelines, engineering, modernisation, MLOps and LLMOps — breaking down data silos at scale.</p>
+        <ul style="list-style:none; font-size:13px; color:var(--muted);">
+          <li style="padding:4px 0; border-bottom:1px solid #f0f0f0;">→ Data Pipeline &amp; Engineering</li>
+          <li style="padding:4px 0; border-bottom:1px solid #f0f0f0;">→ Data Modernisation</li>
+          <li style="padding:4px 0; border-bottom:1px solid #f0f0f0;">→ MLOps / LLMOps</li>
+          <li style="padding:4px 0;">→ Single Source of Truth</li>
+        </ul>
+        <a href="data-unification.html" class="btn btn-outline btn-sm" style="margin-top:20px;">Explore →</a>
+      </div>
+
+      <!-- Pillar 3 -->
+      <div class="card">
+        <div class="icon icon-green">⚡</div>
+        <h3 class="t-h4 mb-8">Data Activation</h3>
+        <p class="t-sm text-muted mb-16">Visualisation, agentic AI, customer analytics and marketing measurement that drives real ROI.</p>
+        <ul style="list-style:none; font-size:13px; color:var(--muted);">
+          <li style="padding:4px 0; border-bottom:1px solid #f0f0f0;">→ Data Visualisation</li>
+          <li style="padding:4px 0; border-bottom:1px solid #f0f0f0;">→ Agentic AI</li>
+          <li style="padding:4px 0; border-bottom:1px solid #f0f0f0;">→ Customer Analytics</li>
+          <li style="padding:4px 0;">→ Marketing Measurement</li>
+        </ul>
+        <a href="data-activation.html" class="btn btn-outline btn-sm" style="margin-top:20px;">Explore →</a>
+      </div>
+    </div>
+
+    <!-- Salesforce callout sub-bar -->
+    <div style="margin-top:24px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:20px 28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+      <div style="display:flex; align-items:center; gap:16px;">
+        <div class="wf-img" style="width:40px;height:40px;border-radius:8px;"></div>
+        <div>
+          <div class="t-h4">Salesforce Practice</div>
+          <div class="t-xs text-muted">Sales Cloud · Marketing Cloud · Data Cloud · Agentforce · CPQ</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span class="badge badge-blue">Crest Partner</span>
+        <span class="badge badge-blue">Premier Delivery</span>
+        <span class="badge badge-blue">85+ Certifications</span>
+        <a href="salesforce-services.html" class="btn btn-outline btn-sm">Salesforce Services →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     NEW SERVICES CALLOUT BAND
+══════════════════════════════════════════════════ -->
+<section class="s-new-services relative">
+  <div class="wf-label" style="background:#1ea853;">05 · New Services Band</div>
+  <div class="container py-md">
+    <div class="section-header">
+      <div class="t-eyebrow" style="color:#7ee8a2;">New in 2026</div>
+      <h2 class="t-h2 text-white">Beyond consulting.<br>Into transformation.</h2>
+      <p class="t-body text-light mt-12">Three new service lines built for enterprises leading — not following — the AI shift.</p>
+    </div>
+
+    <div class="grid-3">
+
+      <!-- New Service 1 -->
+      <div class="card-dark">
+        <span class="badge badge-new" style="margin-bottom:16px;">New Service</span>
+        <div class="icon icon-dark">🧭</div>
+        <h3 class="t-h3 text-white mb-8">AI Strategy Consulting</h3>
+        <p class="t-sm text-light mb-16">From AI readiness assessment to a 90-day execution roadmap. We help leadership teams stop exploring and start deploying.</p>
+        <ul class="t-xs text-light" style="list-style:none; margin-bottom:20px;">
+          <li style="padding:3px 0;">✓ AI Readiness Assessment</li>
+          <li style="padding:3px 0;">✓ Use Case Prioritisation</li>
+          <li style="padding:3px 0;">✓ 90-Day Roadmap</li>
+          <li style="padding:3px 0;">✓ Governance Framework</li>
+        </ul>
+        <a href="ai-strategy-consulting.html" class="btn btn-secondary btn-sm">Learn More →</a>
+      </div>
+
+      <!-- New Service 2 -->
+      <div class="card-dark" style="border-color:rgba(77,166,255,0.3); background:rgba(77,166,255,0.08);">
+        <span class="badge badge-new" style="margin-bottom:16px;">New Service</span>
+        <div class="icon icon-dark">🤖</div>
+        <h3 class="t-h3 text-white mb-8">Agentic Workflow Design</h3>
+        <p class="t-sm text-light mb-16">Design and deploy multi-agent AI systems that automate complex business workflows — end-to-end, with human-in-the-loop control.</p>
+        <ul class="t-xs text-light" style="list-style:none; margin-bottom:20px;">
+          <li style="padding:3px 0;">✓ Workflow Discovery &amp; Mapping</li>
+          <li style="padding:3px 0;">✓ Agent Architecture Design</li>
+          <li style="padding:3px 0;">✓ Build, Test &amp; Deploy</li>
+          <li style="padding:3px 0;">✓ Monitoring &amp; Observability</li>
+        </ul>
+        <a href="agentic-workflow.html" class="btn btn-primary btn-sm">Learn More →</a>
+      </div>
+
+      <!-- New Service 3 -->
+      <div class="card-dark">
+        <span class="badge badge-new" style="margin-bottom:16px;">New Service</span>
+        <div class="icon icon-dark">⚡</div>
+        <h3 class="t-h3 text-white mb-8">Decision Intelligence</h3>
+        <p class="t-sm text-light mb-16">Modernise static dashboards into living, AI-driven insight systems that embed directly into your team's workflow — so decisions happen in seconds, not after hours of analysis.</p>
+        <ul class="t-xs text-light" style="list-style:none; margin-bottom:20px;">
+          <li style="padding:3px 0;">✓ Dashboard Modernisation</li>
+          <li style="padding:3px 0;">✓ AI-Generated Insights</li>
+          <li style="padding:3px 0;">✓ Workflow Embedding</li>
+          <li style="padding:3px 0;">✓ Decision Automation</li>
+        </ul>
+        <a href="decision-intelligence.html" class="btn btn-secondary btn-sm">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     AI AGENTS SPOTLIGHT
+══════════════════════════════════════════════════ -->
+<section class="s-agents relative">
+  <div class="wf-label">06 · AI Agents Spotlight</div>
+  <div class="container py-md">
+    <div class="flex-between mb-48" style="align-items:flex-end;">
+      <div>
+        <div class="t-eyebrow">Proprietary AI</div>
+        <h2 class="t-h2">Our agents. Your advantage.</h2>
+        <p class="t-body text-muted mt-8" style="max-width:520px;">Built on our own data expertise — these aren't off-the-shelf tools. They're precision instruments for enterprise intelligence.</p>
+      </div>
+      <a class="btn btn-outline">View All Agents →</a>
+    </div>
+
+    <div class="grid-4">
+
+      <div class="card" style="border-top:3px solid var(--accent);">
+        <div class="wf-img" style="height:56px; width:56px; border-radius:10px; margin-bottom:16px; font-size:24px;">🧠</div>
+        <h4 class="t-h4 mb-8">MemoSight 2.0</h4>
+        <p class="t-sm text-muted mb-16">Intelligent memory and insight retrieval agent for marketing and data teams.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
+          <span class="badge badge-blue">Memory</span>
+          <span class="badge badge-blue">Insights</span>
+        </div>
+        <a class="t-sm text-accent" style="cursor:pointer;">See it in action →</a>
+      </div>
+
+      <div class="card" style="border-top:3px solid var(--accent);">
+        <div class="wf-img" style="height:56px; width:56px; border-radius:10px; margin-bottom:16px; font-size:24px;">🏷️</div>
+        <h4 class="t-h4 mb-8">CampTag</h4>
+        <p class="t-sm text-muted mb-16">Automates campaign taxonomy and tagging — eliminating manual errors at scale.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
+          <span class="badge badge-blue">Campaign Ops</span>
+          <span class="badge badge-blue">Automation</span>
+        </div>
+        <a class="t-sm text-accent" style="cursor:pointer;">See it in action →</a>
+      </div>
+
+      <div class="card" style="border-top:3px solid var(--accent2);">
+        <div class="wf-img" style="height:56px; width:56px; border-radius:10px; margin-bottom:16px; font-size:24px;">📈</div>
+        <h4 class="t-h4 mb-8">MIX-IQ</h4>
+        <p class="t-sm text-muted mb-16">Data science agent for mix modelling, attribution, and predictive analytics.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
+          <span class="badge badge-purple">Data Science</span>
+          <span class="badge badge-purple">Predictive</span>
+        </div>
+        <a class="t-sm text-accent" style="cursor:pointer;">See it in action →</a>
+      </div>
+
+      <div class="card" style="border-top:3px solid #34d399;">
+        <div class="wf-img" style="height:56px; width:56px; border-radius:10px; margin-bottom:16px; font-size:24px;">📊</div>
+        <h4 class="t-h4 mb-8">GA MCP Data Bot</h4>
+        <p class="t-sm text-muted mb-16">Natural language interface to Google Analytics data — ask questions, get answers instantly.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
+          <span class="badge" style="background:#d1fae5;color:#065f46;">Analytics</span>
+          <span class="badge" style="background:#d1fae5;color:#065f46;">NLP</span>
+        </div>
+        <a class="t-sm text-accent" style="cursor:pointer;">See it in action →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BY THE NUMBERS
+══════════════════════════════════════════════════ -->
+<section class="s-numbers relative">
+  <div class="wf-label">07 · Stats / Social Proof</div>
+  <div class="container py-md">
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:0; text-align:center;">
+
+      <div style="padding:24px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="stat-val">20+</div>
+        <div class="stat-label">Years Delivering Analytics</div>
+      </div>
+      <div style="padding:24px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="stat-val">700+</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div style="padding:24px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="stat-val">125+</div>
+        <div class="stat-label">Certified Experts</div>
+      </div>
+      <div style="padding:24px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="stat-val">4.8</div>
+        <div class="stat-label">Client Satisfaction /5</div>
+      </div>
+      <div style="padding:24px;">
+        <div class="stat-val">40%</div>
+        <div class="stat-label">Avg. Cost Savings</div>
+      </div>
+
+    </div>
+    <div class="wf-note text-center" style="display:block; margin-top:8px;">↳ Animate counters on scroll into view</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     INDUSTRIES
+══════════════════════════════════════════════════ -->
+<section class="s-industries relative">
+  <div class="wf-label">08 · Industries</div>
+  <div class="container py-md">
+    <div class="section-header">
+      <div class="t-eyebrow">Industries</div>
+      <h2 class="t-h2">Deep vertical expertise</h2>
+      <p class="t-body text-muted mt-12">We know your industry's data challenges — and exactly how to solve them.</p>
+    </div>
+
+    <div class="grid-4">
+
+      <div class="card" style="text-align:center; cursor:pointer;">
+        <div style="font-size:40px; margin-bottom:12px;">📺</div>
+        <h4 class="t-h4 mb-8">Media &amp; Advertising</h4>
+        <p class="t-xs text-muted">Campaign analytics, dashboard intelligence, audience measurement</p>
+        <div class="divider" style="margin:16px 0;"></div>
+        <span class="badge badge-blue">Campaign Ops</span>
+      </div>
+
+      <div class="card" style="text-align:center; cursor:pointer;">
+        <div style="font-size:40px; margin-bottom:12px;">🏥</div>
+        <h4 class="t-h4 mb-8">Healthcare &amp; Life Sciences</h4>
+        <p class="t-xs text-muted">Data operations, compliance, pharma analytics, patient journey</p>
+        <div class="divider" style="margin:16px 0;"></div>
+        <span class="badge badge-purple">Compliance</span>
+      </div>
+
+      <div class="card" style="text-align:center; cursor:pointer;">
+        <div style="font-size:40px; margin-bottom:12px;">🛍️</div>
+        <h4 class="t-h4 mb-8">Retail &amp; Ecommerce</h4>
+        <p class="t-xs text-muted">Customer analytics, personalisation, attribution, inventory intelligence</p>
+        <div class="divider" style="margin:16px 0;"></div>
+        <span class="badge badge-blue">Personalisation</span>
+      </div>
+
+      <div class="card" style="text-align:center; cursor:pointer;">
+        <div style="font-size:40px; margin-bottom:12px;">🎓</div>
+        <h4 class="t-h4 mb-8">Higher Education</h4>
+        <p class="t-xs text-muted">Reporting, student journey analytics, enrolment intelligence</p>
+        <div class="divider" style="margin:16px 0;"></div>
+        <span class="badge" style="background:#fef3c7;color:#92400e;">Reporting</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FEATURED CASE STUDY
+══════════════════════════════════════════════════ -->
+<section class="s-casestudy relative">
+  <div class="wf-label">09 · Featured Case Study</div>
+  <div class="container py-md">
+    <div class="grid-2" style="align-items:center; gap:64px;">
+
+      <div class="wf-img" style="height:320px; border-radius:12px; flex-direction:column; gap:8px; font-size:13px;">
+        <span style="font-size:28px;">📸</span>
+        Case study featured image / client visual
+      </div>
+
+      <div>
+        <span class="badge badge-blue" style="margin-bottom:16px;">Healthcare</span>
+        <h2 class="t-h2 mb-16">Transforming data operations for a global pharma company</h2>
+        <div class="quote-bar mb-24">
+          <p class="t-body text-muted">"Decision Foundry gave us a single source of truth across 14 markets in under 90 days — something we'd failed to achieve for three years."</p>
+          <p class="t-xs text-muted mt-8">— VP of Data Strategy, Fortune 500 Pharma</p>
+        </div>
+        <div style="display:flex; gap:32px; margin-bottom:28px;">
+          <div>
+            <div style="font-size:32px; font-weight:800; color:var(--accent);">90</div>
+            <div class="t-xs text-muted">Days to deploy</div>
+          </div>
+          <div>
+            <div style="font-size:32px; font-weight:800; color:var(--accent);">14</div>
+            <div class="t-xs text-muted">Markets unified</div>
+          </div>
+          <div>
+            <div style="font-size:32px; font-weight:800; color:var(--accent);">38%</div>
+            <div class="t-xs text-muted">Reporting time saved</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px;">
+          <a class="btn btn-primary btn-sm">Read Case Study →</a>
+          <a class="btn btn-outline btn-sm">All Case Studies</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     THOUGHT LEADERSHIP
+══════════════════════════════════════════════════ -->
+<section class="s-thought relative">
+  <div class="wf-label">10 · Thought Leadership</div>
+  <div class="container py-md">
+    <div class="flex-between mb-48">
+      <div>
+        <div class="t-eyebrow">Resources</div>
+        <h2 class="t-h2">Insights from the field</h2>
+      </div>
+      <a class="btn btn-outline">Visit Resource Hub →</a>
+    </div>
+
+    <div class="grid-3">
+
+      <div class="card" style="cursor:pointer;">
+        <div class="wf-img" style="height:180px; border-radius:8px; margin-bottom:20px; font-size:12px;">Blog post featured image</div>
+        <span class="badge badge-blue mb-8">Blog</span>
+        <h4 class="t-h4 mb-8">The Deployment Gap: Why AI is ahead of enterprise adoption</h4>
+        <p class="t-sm text-muted mb-16">Enterprises are drowning in AI options and starved for execution. Here's how to close the gap.</p>
+        <span class="t-xs text-muted">5 min read · Feb 2026</span>
+      </div>
+
+      <div class="card" style="cursor:pointer;">
+        <div class="wf-img" style="height:180px; border-radius:8px; margin-bottom:20px; font-size:12px;">Webinar thumbnail</div>
+        <span class="badge badge-purple mb-8">Webinar</span>
+        <h4 class="t-h4 mb-8">Salesforce Data Cloud for the CMO — What you need to know in 2026</h4>
+        <p class="t-sm text-muted mb-16">A practical walkthrough for marketing leaders navigating Data Cloud deployment.</p>
+        <span class="t-xs text-muted">45 min · On demand</span>
+      </div>
+
+      <div class="card" style="cursor:pointer;">
+        <div class="wf-img" style="height:180px; border-radius:8px; margin-bottom:20px; font-size:12px;">Podcast cover art</div>
+        <span class="badge" style="background:#fef3c7;color:#92400e;" class="mb-8">Podcast</span>
+        <h4 class="t-h4 mb-8" style="margin-top:8px;">Marketing Intelligence: Under the Hood — Ep. 42</h4>
+        <p class="t-sm text-muted mb-16">Agentic AI for marketing ops teams: what's real, what's hype, and what to deploy first.</p>
+        <span class="t-xs text-muted">32 min · Spotify · Apple</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PARTNERSHIPS & ECOSYSTEM  (expanded)
+══════════════════════════════════════════════════ -->
+<section class="s-partners relative">
+  <div class="wf-label">11 · Partnerships &amp; Ecosystem</div>
+  <div class="container py-md">
+
+    <!-- Section header -->
+    <div class="section-header">
+      <div class="t-eyebrow">Our ecosystem</div>
+      <h2 class="t-h2">Built on best-in-class partnerships.</h2>
+      <p class="t-body text-muted mt-12">We hold the highest accreditation levels with the platforms we deploy — so you get certified expertise, not just familiarity.</p>
+    </div>
+
+    <!-- ── Salesforce — anchor partnership (full-width spotlight) ── -->
+    <div style="background:linear-gradient(135deg,#0176d3 0%,#032d60 100%); border-radius:16px; padding:40px 48px; margin-bottom:24px; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;">
+
+      <div>
+        <div class="wf-img" style="width:160px; height:40px; border-radius:6px; background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.2); font-size:16px; font-weight:800; color:rgba(255,255,255,0.9); margin-bottom:20px;">Salesforce</div>
+        <h3 class="t-h3 text-white mb-8">Salesforce Crest &amp; Premier Delivery Partner</h3>
+        <p class="t-sm text-light mb-20">The highest tier of Salesforce partnership — earned through delivery quality, customer satisfaction, and certified expertise across every Salesforce cloud.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px;">
+          <span style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); color:#fff; font-size:11px; font-weight:700; padding:4px 12px; border-radius:20px;">★ Crest Partner</span>
+          <span style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); color:#fff; font-size:11px; font-weight:700; padding:4px 12px; border-radius:20px;">★ Premier Delivery</span>
+          <span style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); color:#fff; font-size:11px; font-weight:700; padding:4px 12px; border-radius:20px;">85+ Certifications</span>
+          <span style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); color:#fff; font-size:11px; font-weight:700; padding:4px 12px; border-radius:20px;">10+ Years</span>
+        </div>
+        <a href="salesforce-services.html" class="btn btn-primary btn-sm" style="background:#fff; color:#0176d3;">Explore Salesforce Services →</a>
+      </div>
+
+      <!-- Salesforce cloud coverage grid -->
+      <div>
+        <p class="t-xs text-light mb-16" style="opacity:0.6; letter-spacing:1px; text-transform:uppercase;">Full cloud coverage</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:12px 16px;">
+            <div class="t-xs text-white" style="font-weight:700; margin-bottom:2px;">Sales Cloud</div>
+            <div class="t-xs text-light" style="opacity:0.6;">CRM · Pipeline · CPQ</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:12px 16px;">
+            <div class="t-xs text-white" style="font-weight:700; margin-bottom:2px;">Marketing Cloud</div>
+            <div class="t-xs text-light" style="opacity:0.6;">Engagement · Intelligence · Personalization</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:12px 16px;">
+            <div class="t-xs text-white" style="font-weight:700; margin-bottom:2px;">Data Cloud</div>
+            <div class="t-xs text-light" style="opacity:0.6;">Unified profiles · External data</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:12px 16px;">
+            <div class="t-xs text-white" style="font-weight:700; margin-bottom:2px;">Agentforce</div>
+            <div class="t-xs text-light" style="opacity:0.6;">Agent design · Deployment · Ops</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:12px 16px;">
+            <div class="t-xs text-white" style="font-weight:700; margin-bottom:2px;">Service Cloud</div>
+            <div class="t-xs text-light" style="opacity:0.6;">Support · Experience Cloud</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:12px 16px;">
+            <div class="t-xs text-white" style="font-weight:700; margin-bottom:2px;">Account Engagement</div>
+            <div class="t-xs text-light" style="opacity:0.6;">Pardot · B2B Marketing</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Data platform partners (5 cards) ── -->
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-bottom:24px;">
+
+      <!-- Tableau -->
+      <a href="tableau.html" class="partner-card" style="text-decoration:none; color:inherit;">
+        <div class="partner-logo-box">Tableau</div>
+        <span class="partner-tier tier-premier">★ Premier Partner</span>
+        <h4 class="t-h4" style="font-size:14px;">Data Visualisation</h4>
+        <p class="t-xs text-muted">Dashboard design, embedded analytics, migration from legacy BI tools.</p>
+      </a>
+
+      <!-- Power BI -->
+      <div class="partner-card">
+        <div class="partner-logo-box">Power BI</div>
+        <span class="partner-tier tier-certified">✔ Certified</span>
+        <h4 class="t-h4" style="font-size:14px;">Microsoft BI</h4>
+        <p class="t-xs text-muted">Power BI implementation, semantic models, Fabric integration.</p>
+      </div>
+
+      <!-- Databricks -->
+      <a href="databricks.html" class="partner-card" style="text-decoration:none; color:inherit;">
+        <div class="partner-logo-box">Databricks</div>
+        <span class="partner-tier tier-premier">★ Premier Partner</span>
+        <h4 class="t-h4" style="font-size:14px;">Data &amp; AI Platform</h4>
+        <p class="t-xs text-muted">Lakehouse architecture, MLflow, Unity Catalog, LLMOps on Databricks.</p>
+      </a>
+
+      <!-- Snowflake -->
+      <div class="partner-card">
+        <div class="partner-logo-box">Snowflake</div>
+        <span class="partner-tier tier-certified">✔ Select Partner</span>
+        <h4 class="t-h4" style="font-size:14px;">Cloud Data Platform</h4>
+        <p class="t-xs text-muted">Snowflake migration, data sharing, Marketplace setup, cost optimisation.</p>
+      </div>
+
+      <!-- Fivetran -->
+      <div class="partner-card">
+        <div class="partner-logo-box">Fivetran</div>
+        <span class="partner-tier tier-partner">Partner</span>
+        <h4 class="t-h4" style="font-size:14px;">Data Integration</h4>
+        <p class="t-xs text-muted">Automated pipelines, connector setup, ELT orchestration at scale.</p>
+      </div>
+
+    </div>
+
+    <!-- ── Certifications & Recognition ── -->
+    <div style="border-top:1px solid var(--border); padding-top:24px;">
+      <p class="t-xs text-muted" style="letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Certifications &amp; Recognition</p>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px;">
+
+        <div class="cert-card">
+          <div class="cert-icon">🏆</div>
+          <div>
+            <div class="t-h4" style="font-size:13px;">Great Place to Work</div>
+            <div class="t-xs text-muted">USA 2024–25 · Canada 2025–26</div>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-icon">☁️</div>
+          <div>
+            <div class="t-h4" style="font-size:13px;">Salesforce Crest Partner</div>
+            <div class="t-xs text-muted">Highest partner tier · 85+ certs</div>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-icon">⭐</div>
+          <div>
+            <div class="t-h4" style="font-size:13px;">DesignRush Listed</div>
+            <div class="t-xs text-muted">Top analytics &amp; data consultancy</div>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <div class="cert-icon">🌈</div>
+          <div>
+            <div class="t-h4" style="font-size:13px;">Dreamin' In Color</div>
+            <div class="t-xs text-muted">Proud sponsor &amp; community partner</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="wf-note mt-16">↳ Partner logos to be replaced with actual brand assets. Tier badges to be confirmed with each partner programme's current naming. Salesforce spotlight background to use official Salesforce brand blue.</div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER CTA BAND
+══════════════════════════════════════════════════ -->
+<section class="s-footer-cta relative">
+  <div class="wf-label" style="background:#5b21b6;">12 · Footer CTA Band</div>
+  <div class="container py-md text-center">
+    <h2 class="t-h2 text-white mb-16">Ready to transform your data?</h2>
+    <p class="t-body text-light mb-32">Whether you're modernising legacy systems, deploying AI agents, or building a monetisation strategy — we'll get you there faster.</p>
+    <div style="display:flex; gap:16px; justify-content:center;">
+      <a class="btn btn-primary" style="background:#fff; color:#5b21b6;">Book a Free Consultation</a>
+      <a class="btn btn-secondary">View Case Studies →</a>
+    </div>
+    <p class="t-xs text-light mt-24" style="opacity:0.6;">No commitment required · Respond within 24 hours · 3 global offices</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+<section class="s-footer relative">
+  <div class="wf-label">13 · Footer</div>
+  <div class="container" style="padding-top:56px; padding-bottom:40px;">
+    <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr; gap:40px; margin-bottom:48px;">
+
+      <!-- Brand col -->
+      <div>
+        <div style="font-size:18px; font-weight:800; color:#fff; margin-bottom:12px;">Decision Foundry</div>
+        <p class="t-sm" style="color:rgba(255,255,255,0.5); max-width:280px; margin-bottom:20px;">AI-native data intelligence for enterprises that can't afford to wait.</p>
+        <div style="display:flex; gap:12px;">
+          <div class="logo-pill" style="padding:6px 10px; font-size:11px;">in</div>
+          <div class="logo-pill" style="padding:6px 10px; font-size:11px;">🐦</div>
+          <div class="logo-pill" style="padding:6px 10px; font-size:11px;">▶</div>
+          <div class="logo-pill" style="padding:6px 10px; font-size:11px;">f</div>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <div class="t-xs" style="color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Services</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+          <li class="t-sm"><a href="data-foundation.html" style="color:rgba(255,255,255,0.6); text-decoration:none;">Data Foundation</a></li>
+          <li class="t-sm"><a href="data-unification.html" style="color:rgba(255,255,255,0.6); text-decoration:none;">Data Unification</a></li>
+          <li class="t-sm"><a href="data-activation.html" style="color:rgba(255,255,255,0.6); text-decoration:none;">Data Activation</a></li>
+          <li class="t-sm"><a href="salesforce-services.html" style="color:rgba(255,255,255,0.6); text-decoration:none;">Salesforce</a></li>
+          <li class="t-sm"><a href="tableau.html" style="color:rgba(255,255,255,0.6); text-decoration:none;">Tableau</a></li>
+          <li class="t-sm"><a href="databricks.html" style="color:rgba(255,255,255,0.6); text-decoration:none;">Databricks</a></li>
+          <li class="t-sm"><a href="ai-strategy-consulting.html" style="color:var(--accent); text-decoration:none;">AI Strategy ✦</a></li>
+          <li class="t-sm"><a href="agentic-workflow.html" style="color:var(--accent); text-decoration:none;">Agentic Workflows ✦</a></li>
+          <li class="t-sm"><a href="decision-intelligence.html" style="color:var(--accent); text-decoration:none;">Decision Intelligence ✦</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <div class="t-xs" style="color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Company</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+          <li class="t-sm"><a href="about.html" style="color:rgba(255,255,255,0.6); text-decoration:none;">About Us</a></li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Leadership</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Case Studies</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Careers</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Partners</li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div>
+        <div class="t-xs" style="color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Resources</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Blog</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Webinars</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Podcasts</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Guides</li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <div class="t-xs" style="color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Contact</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">New York</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Ontario</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Bangalore</li>
+          <li class="t-sm" style="color:var(--accent); margin-top:8px;">sales@decisionfoundry.com</li>
+          <li class="t-sm" style="color:var(--accent);">+1 646 396 0346</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:24px; display:flex; justify-content:space-between; align-items:center;">
+      <span class="t-xs" style="color:rgba(255,255,255,0.35);">© 2026 Decision Foundry. All rights reserved.</span>
+      <div style="display:flex; gap:24px;">
+        <span class="t-xs" style="color:rgba(255,255,255,0.35);">Privacy Policy</span>
+        <span class="t-xs" style="color:rgba(255,255,255,0.35);">Terms of Service</span>
+        <span class="t-xs" style="color:rgba(255,255,255,0.35);">Cookie Settings</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     WIREFRAME INDEX
+══════════════════════════════════════════════════ -->
+<div style="background:#f0f4ff; border-top:3px solid #4da6ff; padding:24px 32px; font-size:13px; color:#333;">
+  <strong>Wireframe Section Index:</strong>
+  01 Nav · 02 Hero · 03 Trust Bar · 04 Service Pillars · 05 New Services · 06 AI Agents · 07 Stats · 08 Industries · 09 Case Study · 10 Thought Leadership · 11 Partnerships &amp; Ecosystem · 12 Footer CTA · 13 Footer
+  <br><br>
+  <strong>Next wireframe:</strong> <a href="agentic-workflow.html" style="color:#4da6ff;">Agentic Workflow Design — Service Page →</a>
+</div>
+
+</body>
+</html>

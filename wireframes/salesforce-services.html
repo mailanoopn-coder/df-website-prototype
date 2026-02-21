@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe — Salesforce Services Hub | Decision Foundry</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #eaeaea; color: #333; }
+
+    .wf-label { position: absolute; top: 10px; left: 10px; background: #555; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 2px; letter-spacing: 1px; text-transform: uppercase; pointer-events: none; z-index: 10; }
+    .wf-note { display: block; background: #fff8dc; border: 1px solid #f0c040; color: #7a5c00; font-size: 10px; padding: 5px 10px; border-radius: 3px; margin-top: 8px; }
+    .wf-img { background: #d4d4d4; border: 2px dashed #bbb; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px; font-style: italic; text-align: center; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .flex-row { display: flex; align-items: center; gap: 16px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; }
+    .flex-center { display: flex; align-items: center; justify-content: center; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
+    .text-center { text-align: center; }
+    .relative { position: relative; }
+
+    :root {
+      --navy: #1b1f3a; --navy-mid: #252a4a; --accent: #4da6ff; --accent2: #7c5cfc;
+      --sf-blue: #0176d3; --sf-dark: #032d60; --sf-cloud: #1589ee;
+      --light-bg: #f7f8fc; --border: #e0e3ec; --muted: #6b7280;
+    }
+
+    .t-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #1589ee; margin-bottom: 10px; }
+    .t-h1 { font-size: 50px; font-weight: 800; line-height: 1.15; }
+    .t-h2 { font-size: 36px; font-weight: 700; line-height: 1.25; }
+    .t-h3 { font-size: 22px; font-weight: 700; }
+    .t-h4 { font-size: 16px; font-weight: 700; }
+    .t-body { font-size: 16px; line-height: 1.65; }
+    .t-sm { font-size: 14px; line-height: 1.6; }
+    .t-xs { font-size: 12px; }
+    .text-white { color: #fff; }
+    .text-light { color: rgba(255,255,255,0.72); }
+    .text-muted { color: var(--muted); }
+    .text-accent { color: var(--accent); }
+    .text-sf { color: #1589ee; }
+
+    .py-xs { padding-top: 20px; padding-bottom: 20px; }
+    .py-sm { padding-top: 40px; padding-bottom: 40px; }
+    .py-md { padding-top: 64px; padding-bottom: 64px; }
+    .py-lg { padding-top: 96px; padding-bottom: 96px; }
+    .mt-8 { margin-top: 8px; } .mt-12 { margin-top: 12px; } .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; } .mt-32 { margin-top: 32px; }
+    .mb-8 { margin-bottom: 8px; } .mb-12 { margin-bottom: 12px; } .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; } .mb-32 { margin-bottom: 32px; } .mb-48 { margin-bottom: 48px; }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; font-size: 15px; font-weight: 700; border-radius: 6px; cursor: pointer; border: none; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-sf { background: var(--sf-blue); color: #fff; }
+    .btn-secondary { background: transparent; border: 2px solid rgba(255,255,255,0.4); color: #fff; }
+    .btn-outline { background: transparent; border: 2px solid rgba(255,255,255,0.5); color: #fff; }
+    .btn-sm { padding: 9px 18px; font-size: 13px; }
+
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 28px; }
+    .card-dark { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 28px; }
+    .card-sf { background: rgba(1,118,211,0.06); border: 1px solid rgba(1,118,211,0.2); border-radius: 10px; padding: 24px; }
+
+    .icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; flex-shrink: 0; }
+    .icon-blue { background: #dbeafe; } .icon-green { background: #d1fae5; }
+    .icon-purple { background: #ede9fe; } .icon-amber { background: #fef3c7; }
+    .icon-teal { background: #cffafe; }
+
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; }
+    .badge-new { background: #d1fae5; color: #065f46; }
+    .badge-purple { background: #ede9fe; color: #5b21b6; }
+    .badge-sf { background: rgba(21,137,238,0.15); color: #1589ee; border: 1px solid rgba(21,137,238,0.3); }
+    .badge-crest { background: #032d60; color: #fff; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 56px; }
+    .divider { height: 1px; background: var(--border); }
+
+    section { position: relative; }
+    .s-nav        { background: #fff; box-shadow: 0 1px 0 var(--border); position: sticky; top: 0; z-index: 100; }
+    .s-breadcrumb { background: var(--navy-mid); }
+    .s-hero       { background: linear-gradient(135deg, var(--sf-dark) 0%, #0a1628 40%, var(--navy) 100%); }
+    .s-light      { background: var(--light-bg); }
+    .s-white      { background: #fff; }
+    .s-dark       { background: var(--navy); }
+    .s-dark-mid   { background: var(--navy-mid); }
+    .s-cta        { background: linear-gradient(135deg, var(--sf-blue) 0%, var(--sf-dark) 100%); }
+
+    /* Check lists */
+    .check-list { list-style: none; }
+    .check-list li { padding: 5px 0; font-size: 14px; color: rgba(255,255,255,0.85); }
+    .check-list li::before { content: "✓ "; color: #4da6ff; font-weight: 700; }
+    .check-list-dark li { color: #333; }
+    .check-list-dark li::before { content: "✓ "; color: #0176d3; font-weight: 700; }
+
+    /* Product family cards */
+    .pf-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 32px; transition: box-shadow 0.2s; }
+    .pf-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+    .pf-card-blue  { border-left: 5px solid #0176d3; }
+    .pf-card-amber { border-left: 5px solid #f59e0b; }
+    .pf-card-teal  { border-left: 5px solid #10b981; }
+
+    /* Product chip tags */
+    .chip { display: inline-block; font-size: 11px; background: var(--light-bg); border: 1px solid var(--border); border-radius: 20px; padding: 3px 10px; color: var(--muted); margin: 3px 2px; }
+    .chip-sf { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+
+    /* Customer 360 Diagram */
+    .c360-wrap { position: relative; width: 560px; height: 420px; margin: 0 auto; }
+    .c360-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 130px; height: 130px; border-radius: 50%;
+      background: linear-gradient(135deg, #0176d3, #032d60);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 13px; text-align: center; line-height: 1.3;
+      box-shadow: 0 0 0 16px rgba(1,118,211,0.1), 0 0 0 32px rgba(1,118,211,0.05);
+      z-index: 4; }
+    .c360-node { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .c360-dot { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .c360-label { font-size: 11px; font-weight: 700; color: #333; white-space: nowrap; }
+    .c360-line { position: absolute; top: 50%; left: 50%; transform-origin: left center; height: 2px; background: linear-gradient(90deg, rgba(1,118,211,0.4), rgba(1,118,211,0.1)); z-index: 1; }
+
+    /* Stat bar */
+    .stat-bar { display: flex; align-items: center; justify-content: center; gap: 0; }
+    .stat-item { flex: 1; text-align: center; padding: 24px 16px; }
+    .stat-divider { width: 1px; height: 48px; background: var(--border); }
+    .stat-num { font-size: 32px; font-weight: 800; color: #0176d3; line-height: 1; }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    /* Service mode cards */
+    .service-mode-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 32px; }
+    .service-mode-card h3 { color: #fff; margin-bottom: 12px; }
+
+    /* Nav */
+    .nav-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-weight: 800; font-size: 18px; color: var(--navy); letter-spacing: -0.5px; }
+    .nav-logo span { color: var(--sf-blue); }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-cta { background: var(--accent); color: #fff; padding: 9px 20px; border-radius: 6px; font-size: 14px; font-weight: 700; text-decoration: none; }
+
+    /* Differentiator rows */
+    .diff-row { display: flex; gap: 16px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid var(--border); }
+    .diff-row:last-child { border-bottom: none; }
+    .diff-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+
+    /* Cross-links */
+    .crosslinks { background: var(--navy-mid); padding: 16px 32px; text-align: center; font-size: 12px; color: rgba(255,255,255,0.5); }
+    .crosslinks a { color: rgba(255,255,255,0.7); margin: 0 12px; text-decoration: none; }
+    .crosslinks a:hover { color: #fff; }
+    /* Shared component styles */
+    .page-meta { background: #2a2f52; color: rgba(255,255,255,0.5); font-size: 11px; text-align: center; padding: 6px; letter-spacing: 1px; text-transform: uppercase; }
+    .nav-link { font-size: 14px; font-weight: 600; color: #333; text-decoration: none; padding: 0 2px; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .s-footer { background: #111827; }
+  </style>
+</head>
+<body>
+
+<!-- Section Index:
+  01 · NAVIGATION
+  02 · BREADCRUMB
+  03 · HERO
+  04 · TRUST METRICS
+  05 · CUSTOMER 360 EXPLAINER
+  06 · PRODUCT FAMILY GRID
+  07 · THREE SERVICE MODES
+  08 · WHY DECISION FOUNDRY
+  09 · CERTIFICATION STRIP
+  10 · RELATED SERVICES
+  11 · CTA BAND
+  12 · FOOTER
+-->
+
+<div class="page-meta">Wireframe · Decision Foundry · Salesforce Services — Hub · v1.0 · 2026-02-19</div>
+<!-- 01 NAV -->
+<section class="s-nav relative">
+  <div class="wf-label">01 · Navigation (shared component)</div>
+  <div class="container py-xs">
+    <div class="flex-between">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="wf-img" style="width:36px;height:36px;border-radius:6px;"></div>
+        <span style="font-size:18px; font-weight:800; color:var(--navy);">Decision Foundry</span>
+      </div>
+      <nav style="display:flex; align-items:center; gap:32px;">
+        <span class="nav-link" style="color:var(--accent); border-bottom:2px solid var(--accent); padding-bottom:2px;">Services ▾</span>
+        <span class="nav-link">AI Agents ▾</span>
+        <span class="nav-link">Industries ▾</span>
+        <span class="nav-link">Case Studies</span>
+        <span class="nav-link">Resources ▾</span>
+        <span class="nav-link">About</span>
+      </nav>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <span class="nav-link" style="color:var(--accent);">+1 646 396 0346</span>
+        <a class="btn btn-primary btn-sm">Book a Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 BREADCRUMB -->
+<section class="s-breadcrumb relative py-xs">
+  <span class="wf-label">02 · BREADCRUMB</span>
+  <div class="container">
+    <p class="t-xs text-light">Home &rsaquo; Services &rsaquo; <span style="color:#fff;font-weight:600;">Salesforce Services</span></p>
+  </div>
+</section>
+
+<!-- 03 HERO -->
+<section class="s-hero relative py-lg">
+  <span class="wf-label">03 · HERO</span>
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:48px;">
+      <!-- Left -->
+      <div>
+        <div class="flex-row mb-16">
+          <span class="badge-sf badge" style="font-size:12px;padding:6px 14px;">☁ SALESFORCE CREST &amp; PREMIER DELIVERY PARTNER</span>
+        </div>
+        <h1 class="t-h1 text-white mb-16">Your Dedicated Salesforce Transformation Partner</h1>
+        <p class="t-body text-light mb-32">We don't just implement Salesforce — we architect complete customer intelligence ecosystems. From Sales Cloud to Agentforce, from Marketing Cloud to Data Cloud, our 85+ certified experts help enterprise teams unify their data, automate their processes, and make smarter decisions at every level.</p>
+        <div class="flex-row mb-32" style="flex-wrap:wrap;gap:8px;">
+          <span class="badge badge-sf">✦ Crest Partner</span>
+          <span class="badge badge-sf">✦ 85+ Certifications</span>
+          <span class="badge badge-sf">✦ 700+ Projects</span>
+          <span class="badge badge-sf">✦ 20+ Years</span>
+        </div>
+        <div class="flex-row" style="gap:12px;flex-wrap:wrap;">
+          <a href="#" class="btn btn-sf">Explore Salesforce Services</a>
+          <a href="#" class="btn btn-outline">Talk to a Salesforce Expert</a>
+        </div>
+      </div>
+      <!-- Right: Partner Badge Mockup -->
+      <div>
+        <div class="card-dark" style="border-radius:16px;padding:36px;text-align:center;border:1px solid rgba(21,137,238,0.3);">
+          <div style="font-size:48px;margin-bottom:8px;">☁</div>
+          <div style="font-size:22px;font-weight:800;color:#1589ee;margin-bottom:4px;">Salesforce</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:16px;">Official Implementation &amp; Integration Partner</div>
+          <div style="background:linear-gradient(135deg,#032d60,#0176d3);border-radius:8px;padding:12px 20px;margin-bottom:16px;">
+            <div style="font-size:11px;letter-spacing:1px;color:rgba(255,255,255,0.7);text-transform:uppercase;margin-bottom:4px;">Partner Tier</div>
+            <div style="font-size:18px;font-weight:800;color:#fff;">Crest &amp; Premier Delivery</div>
+          </div>
+          <div style="color:#f59e0b;font-size:18px;margin-bottom:12px;">★★★★★</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;">
+            <div style="background:rgba(255,255,255,0.07);border-radius:6px;padding:8px;font-size:11px;color:rgba(255,255,255,0.8);font-weight:600;">Sales Cloud<br><span style="color:#1589ee;">Certified</span></div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:6px;padding:8px;font-size:11px;color:rgba(255,255,255,0.8);font-weight:600;">Service Cloud<br><span style="color:#1589ee;">Certified</span></div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:6px;padding:8px;font-size:11px;color:rgba(255,255,255,0.8);font-weight:600;">Marketing Cloud<br><span style="color:#f59e0b;">Certified</span></div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:6px;padding:8px;font-size:11px;color:rgba(255,255,255,0.8);font-weight:600;">Data Cloud<br><span style="color:#10b981;">Certified</span></div>
+          </div>
+        </div>
+        <span class="wf-note">Hero right: Animated partner badge with cert stack. Salesforce brand blue #0176d3.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 TRUST METRICS -->
+<section class="s-white relative py-sm">
+  <span class="wf-label">04 · TRUST METRICS</span>
+  <div class="container">
+    <div class="stat-bar">
+      <div class="stat-item">
+        <div class="stat-num">85+</div>
+        <div class="stat-lbl">Salesforce Certifications</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">700+</div>
+        <div class="stat-lbl">Projects Delivered</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">20+</div>
+        <div class="stat-lbl">Years in Business</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">4.8/5</div>
+        <div class="stat-lbl">Client Satisfaction</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num" style="font-size:18px;padding-top:4px;">Crest + Premier</div>
+        <div class="stat-lbl">Salesforce Partner Tiers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 CUSTOMER 360 EXPLAINER -->
+<section class="s-light relative py-lg">
+  <span class="wf-label">05 · CUSTOMER 360 EXPLAINER</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">THE FOUNDATION</p>
+      <h2 class="t-h2 mb-16">The Power of a Unified Customer 360</h2>
+      <p class="t-body text-muted">When all your Salesforce clouds connect, every team sees the same complete picture of every customer. Sales knows their service history. Marketing knows their purchase intent. Service knows their account value. That's the promise of Customer 360 — and Decision Foundry makes it real.</p>
+    </div>
+
+    <!-- Customer 360 Diagram -->
+    <div class="c360-wrap">
+      <!-- Lines from center to nodes -->
+      <div class="c360-line" style="width:160px;top:50%;left:50%;transform:rotate(-135deg) translateY(-50%);"></div>
+      <div class="c360-line" style="width:160px;top:50%;left:50%;transform:rotate(-60deg) translateY(-50%);"></div>
+      <div class="c360-line" style="width:160px;top:50%;left:50%;transform:rotate(0deg) translateY(-50%);"></div>
+      <div class="c360-line" style="width:160px;top:50%;left:50%;transform:rotate(60deg) translateY(-50%);"></div>
+      <div class="c360-line" style="width:160px;top:50%;left:50%;transform:rotate(120deg) translateY(-50%);"></div>
+      <div class="c360-line" style="width:160px;top:50%;left:50%;transform:rotate(180deg) translateY(-50%);"></div>
+
+      <!-- Center -->
+      <div class="c360-center">
+        <span style="font-size:20px;margin-bottom:4px;">☁</span>
+        Customer<br>360
+      </div>
+
+      <!-- Sales Cloud - top-left -->
+      <div class="c360-node" style="top:20px;left:60px;">
+        <div class="c360-dot" style="background:#dbeafe;">💼</div>
+        <div class="c360-label">Sales Cloud</div>
+      </div>
+      <!-- Service Cloud - top-right -->
+      <div class="c360-node" style="top:20px;right:60px;">
+        <div class="c360-dot" style="background:#dbeafe;">🎫</div>
+        <div class="c360-label">Service Cloud</div>
+      </div>
+      <!-- Marketing Cloud - left -->
+      <div class="c360-node" style="top:50%;left:0;transform:translateY(-50%);">
+        <div class="c360-dot" style="background:#fef3c7;">📣</div>
+        <div class="c360-label">Marketing Cloud</div>
+      </div>
+      <!-- Experience Cloud - right -->
+      <div class="c360-node" style="top:50%;right:0;transform:translateY(-50%);">
+        <div class="c360-dot" style="background:#ede9fe;">🌐</div>
+        <div class="c360-label">Experience Cloud</div>
+      </div>
+      <!-- Data Cloud - bottom-left -->
+      <div class="c360-node" style="bottom:20px;left:60px;">
+        <div class="c360-dot" style="background:#cffafe;">🗄️</div>
+        <div class="c360-label">Data Cloud</div>
+      </div>
+      <!-- Agentforce - bottom-right -->
+      <div class="c360-node" style="bottom:20px;right:60px;">
+        <div class="c360-dot" style="background:#d1fae5;">🤖</div>
+        <div class="c360-label">Agentforce</div>
+      </div>
+    </div>
+
+    <!-- Three meaning cards -->
+    <div class="grid-3 mt-48">
+      <div class="card" style="border-top:3px solid #0176d3;">
+        <div class="icon icon-blue">🎯</div>
+        <h4 class="t-h4 mb-8">Single Source of Truth</h4>
+        <p class="t-sm text-muted">All customer data — CRM, marketing, service, commerce — unified in one consistent profile every team can trust.</p>
+      </div>
+      <div class="card" style="border-top:3px solid #10b981;">
+        <div class="icon icon-green">⚡</div>
+        <h4 class="t-h4 mb-8">Real-Time Intelligence</h4>
+        <p class="t-sm text-muted">Live data flowing between every cloud means every decision is based on what's happening now — not yesterday's export.</p>
+      </div>
+      <div class="card" style="border-top:3px solid #7c5cfc;">
+        <div class="icon icon-purple">🤖</div>
+        <h4 class="t-h4 mb-8">Automated Action</h4>
+        <p class="t-sm text-muted">Triggers, workflows, and AI agents fire across the entire ecosystem — so the right action happens without anyone lifting a finger.</p>
+      </div>
+    </div>
+    <span class="wf-note">Customer 360 diagram is interactive in final build — nodes expand on hover to show data flow details.</span>
+  </div>
+</section>
+
+<!-- 06 PRODUCT FAMILY GRID -->
+<section class="s-white relative py-lg">
+  <span class="wf-label">06 · PRODUCT FAMILY GRID</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">COMPLETE SALESFORCE COVERAGE</p>
+      <h2 class="t-h2 mb-16">Every Salesforce Cloud. One Expert Partner.</h2>
+      <p class="t-body text-muted">From CRM to AI, we implement, integrate, and manage the full Salesforce platform — so you never need to bring in a second partner.</p>
+    </div>
+    <div class="grid-3" style="gap:28px;">
+
+      <!-- Sales & Service Cloud -->
+      <div class="pf-card pf-card-blue">
+        <div style="font-size:36px;margin-bottom:16px;">🤝</div>
+        <h3 class="t-h3 mb-12">Sales &amp; Service Cloud</h3>
+        <div class="flex-wrap mb-16">
+          <span class="chip chip-sf">Sales Cloud</span>
+          <span class="chip chip-sf">Service Cloud</span>
+          <span class="chip chip-sf">Experience Cloud</span>
+          <span class="chip chip-sf">CPQ</span>
+        </div>
+        <p class="t-sm text-muted mb-16">Streamline your revenue engine and customer success operations. We configure Sales Cloud for pipeline visibility, Service Cloud for faster resolution, Experience Cloud for partner portals, and CPQ for error-free quoting.</p>
+        <div class="flex-wrap mb-20">
+          <span class="badge badge-blue">Implementation</span>
+          <span class="badge badge-purple">Integration</span>
+          <span class="badge badge-new">Managed Services</span>
+        </div>
+        <a href="salesforce-sales-service-cloud.html" style="color:#0176d3;font-weight:700;font-size:14px;text-decoration:none;">Explore Sales &amp; Service Cloud →</a>
+      </div>
+
+      <!-- Marketing Cloud -->
+      <div class="pf-card pf-card-amber">
+        <div style="font-size:36px;margin-bottom:16px;">📣</div>
+        <h3 class="t-h3 mb-12">Marketing Cloud Suite</h3>
+        <div class="flex-wrap mb-16">
+          <span class="chip chip-sf">Marketing Cloud</span>
+          <span class="chip chip-sf">MC Intelligence</span>
+          <span class="chip chip-sf">MC Engagement</span>
+          <span class="chip chip-sf">Pardot</span>
+          <span class="chip chip-sf">MC Personalization</span>
+        </div>
+        <p class="t-sm text-muted mb-16">Orchestrate every customer moment across email, mobile, advertising, and web. We build connected marketing journeys powered by unified data to deliver the right message at exactly the right moment.</p>
+        <div class="flex-wrap mb-20">
+          <span class="badge badge-blue">Implementation</span>
+          <span class="badge badge-purple">Integration</span>
+          <span class="badge badge-new">Managed Services</span>
+        </div>
+        <a href="salesforce-marketing-cloud.html" style="color:#f59e0b;font-weight:700;font-size:14px;text-decoration:none;">Explore Marketing Cloud →</a>
+      </div>
+
+      <!-- Data Cloud & Agentforce -->
+      <div class="pf-card pf-card-teal">
+        <div style="font-size:36px;margin-bottom:16px;">🗄️</div>
+        <h3 class="t-h3 mb-12">Data Cloud &amp; Agentforce</h3>
+        <div class="flex-wrap mb-16">
+          <span class="chip chip-sf">Data Cloud</span>
+          <span class="chip chip-sf">Agentforce</span>
+          <span class="chip chip-sf">Einstein AI</span>
+        </div>
+        <p class="t-sm text-muted mb-16">Break down data silos with Salesforce Data Cloud as your unified data foundation, then activate that intelligence with Agentforce AI agents that take autonomous action — from lead qualification to customer outreach.</p>
+        <div class="flex-wrap mb-20">
+          <span class="badge badge-blue">Implementation</span>
+          <span class="badge badge-purple">Integration</span>
+          <span class="badge badge-new">Managed Services</span>
+        </div>
+        <a href="salesforce-data-cloud.html" style="color:#10b981;font-weight:700;font-size:14px;text-decoration:none;">Explore Data Cloud &amp; Agentforce →</a>
+      </div>
+
+    </div>
+    <span class="wf-note">Each card links to its dedicated sub-page. Left accent border color matches product family identity color.</span>
+  </div>
+</section>
+
+<!-- 07 THREE SERVICE MODES -->
+<section class="s-dark-mid relative py-lg">
+  <span class="wf-label">07 · THREE SERVICE MODES</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow" style="color:#4da6ff;">HOW WE ENGAGE</p>
+      <h2 class="t-h2 text-white mb-16">Three Ways to Work With Us</h2>
+      <p class="t-body text-light">Whether you're starting fresh, connecting existing systems, or need ongoing expert support — we have an engagement model built for your stage.</p>
+    </div>
+    <div class="grid-3">
+
+      <!-- Implementation -->
+      <div class="service-mode-card">
+        <div class="icon icon-blue mb-16">🔧</div>
+        <div class="flex-row mb-8"><span class="badge badge-blue">From Scratch</span></div>
+        <h3>Salesforce Implementation</h3>
+        <p class="t-sm text-light mt-12 mb-16">Clean-slate deployment or migration from legacy systems. We design your data model, configure your org, build automation, migrate data, and train your team for a confident go-live — and beyond.</p>
+        <ul class="check-list">
+          <li>Requirements Discovery</li>
+          <li>Data Modelling &amp; Architecture</li>
+          <li>Org Configuration &amp; Custom Dev</li>
+          <li>Data Migration</li>
+          <li>User Training &amp; Adoption</li>
+          <li>Go-Live Support</li>
+        </ul>
+        <p class="t-xs text-light mt-16" style="border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;">Typical engagement: 8–24 weeks</p>
+      </div>
+
+      <!-- Integration -->
+      <div class="service-mode-card">
+        <div class="icon icon-purple mb-16">🔗</div>
+        <div class="flex-row mb-8"><span class="badge badge-purple">Connect Everything</span></div>
+        <h3>Salesforce Integration</h3>
+        <p class="t-sm text-light mt-12 mb-16">Connect Salesforce to the rest of your tech stack. Whether it's ERP systems, data warehouses, marketing platforms, or custom APIs — we build reliable, real-time data flows that keep every system in sync.</p>
+        <ul class="check-list">
+          <li>API Architecture Design</li>
+          <li>Middleware &amp; ETL Pipelines</li>
+          <li>Real-Time Sync Configuration</li>
+          <li>Error Monitoring &amp; Alerting</li>
+          <li>Integration Documentation</li>
+        </ul>
+        <p class="t-xs text-light mt-16" style="border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;">Partners: MuleSoft · Fivetran · Snowflake · Databricks</p>
+      </div>
+
+      <!-- Managed Services -->
+      <div class="service-mode-card">
+        <div class="icon icon-green mb-16">🛡️</div>
+        <div class="flex-row mb-8"><span class="badge badge-new">Ongoing Support</span></div>
+        <h3>Salesforce Managed Services</h3>
+        <p class="t-sm text-light mt-12 mb-16">Your Salesforce platform as a living system — continuously optimised, monitored, and evolved. Our managed service teams act as an extension of yours, handling admin, enhancements, and proactive tuning.</p>
+        <ul class="check-list">
+          <li>Dedicated Admin Support</li>
+          <li>Monthly Enhancement Cycles</li>
+          <li>Performance Monitoring</li>
+          <li>Release Management</li>
+          <li>User Support Desk</li>
+          <li>Quarterly Roadmap Reviews</li>
+        </ul>
+        <p class="t-xs text-light mt-16" style="border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;">Flexible monthly retainer</p>
+      </div>
+
+    </div>
+    <span class="wf-note">Core differentiator section. Implementation · Integration · Managed Services framework appears on every Salesforce sub-page.</span>
+  </div>
+</section>
+
+<!-- 08 WHY DECISION FOUNDRY -->
+<section class="s-light relative py-lg">
+  <span class="wf-label">08 · WHY DECISION FOUNDRY</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">OUR ADVANTAGE</p>
+      <h2 class="t-h2 mb-16">Why Choose Decision Foundry as Your Salesforce Partner?</h2>
+    </div>
+    <div class="grid-2" style="align-items:start;gap:48px;">
+      <!-- Left: Differentiators -->
+      <div>
+        <div class="diff-row">
+          <div class="diff-icon icon-blue">🏆</div>
+          <div>
+            <h4 class="t-h4 mb-4">Crest &amp; Premier Status</h4>
+            <p class="t-sm text-muted">The highest Salesforce partner tier, earned through consistent delivery excellence, certified expertise, and customer success outcomes — not just certifications.</p>
+          </div>
+        </div>
+        <div class="diff-row">
+          <div class="diff-icon icon-teal">📊</div>
+          <div>
+            <h4 class="t-h4 mb-4">Data-First Approach</h4>
+            <p class="t-sm text-muted">Every Salesforce implementation we do is designed with data strategy at its core — so your CRM is also your most valuable data asset, not just a contact database.</p>
+          </div>
+        </div>
+        <div class="diff-row">
+          <div class="diff-icon icon-purple">🔄</div>
+          <div>
+            <h4 class="t-h4 mb-4">Full Ecosystem Coverage</h4>
+            <p class="t-sm text-muted">We implement, integrate, and manage the complete Salesforce stack — not just one cloud in isolation. One partner, complete accountability.</p>
+          </div>
+        </div>
+        <div class="diff-row">
+          <div class="diff-icon icon-green">🤖</div>
+          <div>
+            <h4 class="t-h4 mb-4">AI-Ready Architecture</h4>
+            <p class="t-sm text-muted">We design Salesforce orgs with Agentforce and Einstein AI as first-class citizens — so AI isn't bolted on later, it's built in from day one.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Right: Social Proof -->
+      <div style="background:var(--navy);border-radius:16px;padding:36px;">
+        <div style="font-size:32px;color:#4da6ff;margin-bottom:16px;">❝</div>
+        <p style="color:rgba(255,255,255,0.85);font-size:17px;line-height:1.7;font-style:italic;margin-bottom:24px;">"Decision Foundry transformed how our marketing and sales teams share data. For the first time, we have a true 360° view of every account — and Salesforce is the nerve centre of everything we do."</p>
+        <div style="color:rgba(255,255,255,0.6);font-size:13px;font-weight:600;margin-bottom:24px;">— Senior VP of Revenue Operations, Enterprise B2B SaaS</div>
+        <div class="divider" style="background:rgba(255,255,255,0.1);margin-bottom:24px;"></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;">
+          <div>
+            <div style="font-size:22px;font-weight:800;color:#4da6ff;">3.2×</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;">Pipeline visibility improvement</div>
+          </div>
+          <div>
+            <div style="font-size:22px;font-weight:800;color:#10b981;">40%</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;">Reduction in manual data entry</div>
+          </div>
+          <div>
+            <div style="font-size:22px;font-weight:800;color:#f59e0b;">6 wks</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;">Deployment timeline</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 CERTIFICATION STRIP -->
+<section class="s-white relative py-sm">
+  <span class="wf-label">09 · CERTIFICATION STRIP</span>
+  <div class="container" style="text-align:center;">
+    <p class="t-eyebrow mb-16">OUR SALESFORCE CERTIFICATIONS</p>
+    <div class="flex-wrap" style="justify-content:center;gap:8px;max-width:900px;margin:0 auto 16px;">
+      <span class="badge badge-sf">Salesforce Administrator</span>
+      <span class="badge badge-sf">Sales Cloud Consultant</span>
+      <span class="badge badge-sf">Service Cloud Consultant</span>
+      <span class="badge badge-sf">Marketing Cloud Consultant</span>
+      <span class="badge badge-sf">MC Email Specialist</span>
+      <span class="badge badge-sf">Pardot Specialist</span>
+      <span class="badge badge-sf">Pardot Consultant</span>
+      <span class="badge badge-sf">Data Cloud Consultant</span>
+      <span class="badge badge-new">Agentforce Specialist ✦ NEW</span>
+      <span class="badge badge-sf">Einstein Analytics Consultant</span>
+      <span class="badge badge-sf">Platform Developer I</span>
+      <span class="badge badge-sf">Platform Developer II</span>
+      <span class="badge badge-sf">CPQ Specialist</span>
+      <span class="badge badge-sf">Experience Cloud Consultant</span>
+      <span class="badge badge-sf">Integration Architect</span>
+      <span class="badge badge-sf">Application Architect</span>
+      <span class="badge badge-sf">System Architect</span>
+    </div>
+    <p class="t-xs text-muted">85+ active certifications across the team · All certifications maintained current through Salesforce release cycles</p>
+  </div>
+</section>
+
+<!-- 10 RELATED SERVICES -->
+<section class="s-light relative py-md">
+  <span class="wf-label">10 · RELATED SERVICES</span>
+  <div class="container">
+    <div class="section-header" style="margin-bottom:32px;">
+      <p class="t-eyebrow">EXTEND YOUR INVESTMENT</p>
+      <h2 class="t-h2">Pair Salesforce with Decision Foundry's Native Services</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card" style="border-left:4px solid #7c5cfc;">
+        <div class="icon icon-purple">🤖</div>
+        <h4 class="t-h4 mb-8">Agentic Workflow Design</h4>
+        <p class="t-sm text-muted mb-12">Design AI agents that work inside and alongside your Salesforce org — automating workflows that span beyond the CRM.</p>
+        <a href="agentic-workflow.html" style="color:#7c5cfc;font-weight:700;font-size:13px;text-decoration:none;">Explore Agentic Workflows →</a>
+      </div>
+      <div class="card" style="border-left:4px solid #10b981;">
+        <div class="icon icon-green">⚡</div>
+        <h4 class="t-h4 mb-8">Decision Intelligence</h4>
+        <p class="t-sm text-muted mb-12">Turn your Salesforce data into AI-generated insights embedded directly in the tools and workflows your teams use every day.</p>
+        <a href="decision-intelligence.html" style="color:#10b981;font-weight:700;font-size:13px;text-decoration:none;">Explore Decision Intelligence →</a>
+      </div>
+      <div class="card" style="border-left:4px solid #4da6ff;">
+        <div class="icon icon-blue">🏗️</div>
+        <h4 class="t-h4 mb-8">Data Foundation</h4>
+        <p class="t-sm text-muted mb-12">Build the data architecture that makes Salesforce your true source of truth — from data model design to governance and quality.</p>
+        <a href="homepage.html" style="color:#4da6ff;font-weight:700;font-size:13px;text-decoration:none;">Explore Data Foundation →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 CTA BAND -->
+<section class="s-cta relative py-md">
+  <span class="wf-label">11 · CTA BAND</span>
+  <div class="container text-center">
+    <h2 class="t-h2 text-white mb-16">Ready to Maximise Your Salesforce Investment?</h2>
+    <p class="t-body text-light mb-32" style="max-width:580px;margin:0 auto 32px;">Talk to one of our 85+ certified Salesforce experts. We'll assess where you are, identify the gaps, and build you a clear roadmap to Customer 360.</p>
+    <div class="flex-row" style="justify-content:center;gap:16px;flex-wrap:wrap;">
+      <a href="#" class="btn" style="background:#fff;color:#0176d3;">Book a Free Salesforce Assessment</a>
+      <a href="#" class="btn btn-outline">View Case Studies</a>
+    </div>
+  </div>
+</section>
+
+<!-- 12 FOOTER -->
+<section class="s-footer relative" style="background:#111827;">
+  <span class="wf-label">12 · FOOTER (shared component)</span>
+  <div class="container py-lg">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;">
+      <div>
+        <div style="font-size:20px;font-weight:800;color:#fff;margin-bottom:12px;">Decision Foundry</div>
+        <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6;">The data-to-decision layer for modern enterprises. Salesforce Crest Partner · AI-native since 2018.</p>
+      </div>
+      <div>
+        <p style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:12px;">Services</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:4px;">DATA SERVICES</span>
+          <a href="data-foundation.html" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">Data Foundation</a>
+          <a href="data-unification.html" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">Data Unification</a>
+          <a href="data-activation.html" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">Data Activation</a>
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:4px;">SALESFORCE</span>
+          <a href="salesforce-services.html" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">Salesforce Services</a>
+          <a href="salesforce-sales-service-cloud.html" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">→ Sales &amp; Service Cloud</a>
+          <a href="salesforce-marketing-cloud.html" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">→ Marketing Cloud</a>
+          <a href="salesforce-data-cloud.html" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">→ Data Cloud &amp; Agentforce</a>
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:4px;">NEW SERVICES</span>
+          <a href="ai-strategy-consulting.html" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">AI Strategy Consulting ✦</a>
+          <a href="agentic-workflow.html" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">Agentic Workflow Design ✦</a>
+          <a href="decision-intelligence.html" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">Decision Intelligence ✦</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:12px;">Company</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="#" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">About Us</a>
+          <a href="#" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">Leadership</a>
+          <a href="#" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">Case Studies</a>
+          <a href="#" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">Careers</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:12px;">Resources</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="#" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">Blog</a>
+          <a href="#" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">Webinars</a>
+          <a href="#" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">Podcasts</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:12px;">Contact</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-size:13px;color:rgba(255,255,255,0.6);">New York</span>
+          <span style="font-size:13px;color:rgba(255,255,255,0.6);">Ontario</span>
+          <span style="font-size:13px;color:rgba(255,255,255,0.6);">Bangalore</span>
+          <a href="mailto:sales@decisionfoundry.com" style="font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;">sales@decisionfoundry.com</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:12px;color:rgba(255,255,255,0.4);">© 2026 Decision Foundry · All Rights Reserved</span>
+      <div style="display:flex;gap:24px;">
+        <a href="#" style="font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none;">Privacy Policy</a>
+        <a href="#" style="font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none;">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="background:#f0f4ff; border-top:3px solid #4da6ff; padding:24px 32px; font-size:13px; color:#333;">
+  <strong>Wireframe Navigation</strong> — All Pages:<br>
+  <a href="homepage.html" style="color:#1b1f3a;margin-right:16px;">Homepage</a>
+  <a href="salesforce-services.html" style="color:#1b1f3a;margin-right:16px;">Salesforce Hub</a>
+  <a href="salesforce-sales-service-cloud.html" style="color:#1b1f3a;margin-right:16px;">Sales &amp; Service Cloud</a>
+  <a href="salesforce-marketing-cloud.html" style="color:#1b1f3a;margin-right:16px;">Marketing Cloud</a>
+  <a href="salesforce-data-cloud.html" style="color:#1b1f3a;margin-right:16px;">Data Cloud &amp; Agentforce</a>
+  <a href="ai-strategy-consulting.html" style="color:#1b1f3a;margin-right:16px;">AI Strategy Consulting</a>
+  <a href="agentic-workflow.html" style="color:#1b1f3a;margin-right:16px;">Agentic Workflow Design</a>
+  <a href="decision-intelligence.html" style="color:#1b1f3a;">Decision Intelligence</a>
+</div>
+
+</body>
+</html>

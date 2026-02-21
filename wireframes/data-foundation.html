@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe — Data Foundation — Decision Foundry</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #eaeaea; color: #333; }
+
+    .wf-label { position: absolute; top: 10px; left: 10px; background: #555; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 2px; letter-spacing: 1px; text-transform: uppercase; pointer-events: none; z-index: 10; }
+    .wf-note { display: block; background: #fff8dc; border: 1px solid #f0c040; color: #7a5c00; font-size: 10px; padding: 5px 10px; border-radius: 3px; margin-top: 8px; }
+    .wf-img { background: #d4d4d4; border: 2px dashed #bbb; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px; font-style: italic; text-align: center; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .flex-row { display: flex; align-items: center; gap: 16px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; }
+    .flex-center { display: flex; align-items: center; justify-content: center; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .text-center { text-align: center; }
+    .relative { position: relative; }
+
+    :root {
+      --navy: #1b1f3a; --navy-mid: #252a4a;
+      --blue: #1d4ed8; --blue-light: #dbeafe; --blue-mid: #3b82f6;
+      --accent: #4da6ff; --accent2: #7c5cfc;
+      --light-bg: #f7f8fc; --border: #e0e3ec; --muted: #6b7280;
+    }
+
+    .t-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 10px; }
+    .t-h1 { font-size: 50px; font-weight: 800; line-height: 1.15; }
+    .t-h2 { font-size: 36px; font-weight: 700; line-height: 1.25; }
+    .t-h3 { font-size: 22px; font-weight: 700; }
+    .t-h4 { font-size: 16px; font-weight: 700; }
+    .t-body { font-size: 16px; line-height: 1.65; }
+    .t-sm { font-size: 14px; line-height: 1.6; }
+    .t-xs { font-size: 12px; }
+    .text-white { color: #fff; }
+    .text-light { color: rgba(255,255,255,0.72); }
+    .text-muted { color: var(--muted); }
+    .text-blue { color: var(--blue-mid); }
+
+    .py-xs { padding-top: 20px; padding-bottom: 20px; }
+    .py-sm { padding-top: 40px; padding-bottom: 40px; }
+    .py-md { padding-top: 64px; padding-bottom: 64px; }
+    .py-lg { padding-top: 96px; padding-bottom: 96px; }
+    .mt-8 { margin-top: 8px; } .mt-12 { margin-top: 12px; } .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; } .mt-32 { margin-top: 32px; }
+    .mb-8 { margin-bottom: 8px; } .mb-12 { margin-bottom: 12px; } .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; } .mb-32 { margin-bottom: 32px; } .mb-48 { margin-bottom: 48px; }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; font-size: 15px; font-weight: 700; border-radius: 6px; cursor: pointer; border: none; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-secondary { background: transparent; border: 2px solid rgba(255,255,255,0.4); color: #fff; }
+    .btn-outline { background: transparent; border: 2px solid var(--blue-mid); color: var(--blue-mid); }
+    .btn-sm { padding: 9px 18px; font-size: 13px; }
+
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 28px; }
+    .card-dark { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 28px; }
+    .card-blue { background: rgba(59,130,246,0.07); border: 1px solid rgba(59,130,246,0.2); border-radius: 10px; padding: 24px; }
+
+    .icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; flex-shrink: 0; }
+    .icon-blue { background: var(--blue-light); }
+    .icon-sm { width: 40px; height: 40px; font-size: 18px; border-radius: 8px; margin-bottom: 0; }
+
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; }
+    .badge-blue { background: var(--blue-light); color: var(--blue); }
+    .badge-green { background: #d1fae5; color: #065f46; }
+
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 56px; }
+    .divider { height: 1px; background: var(--border); }
+    .logo-pill { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 10px 22px; font-size: 12px; font-weight: 700; color: #888; display: flex; align-items: center; justify-content: center; min-width: 90px; }
+
+    section { position: relative; }
+    .s-nav        { background: #fff; box-shadow: 0 1px 0 var(--border); position: sticky; top: 0; z-index: 100; }
+    .s-breadcrumb { background: var(--navy-mid); }
+    .s-hero       { background: var(--navy); }
+    .s-problem    { background: var(--light-bg); }
+    .s-services   { background: #fff; }
+    .s-stack      { background: var(--light-bg); }
+    .s-process    { background: #fff; }
+    .s-case       { background: var(--navy-mid); }
+    .s-outcomes   { background: var(--light-bg); }
+    .s-related    { background: #fff; }
+    .s-cta        { background: var(--blue); }
+    .s-footer     { background: #111827; }
+
+    .page-meta { background: #2a2f52; color: rgba(255,255,255,0.5); font-size: 11px; text-align: center; padding: 6px; letter-spacing: 1px; text-transform: uppercase; }
+    .nav-link { font-size: 14px; font-weight: 600; color: #333; text-decoration: none; cursor: pointer; }
+
+    .checklist { list-style: none; }
+    .checklist li { padding: 6px 0; padding-left: 24px; position: relative; font-size: 14px; }
+    .checklist li::before { content: '✓'; position: absolute; left: 0; color: var(--blue-mid); font-weight: bold; }
+    .checklist-dark li { color: rgba(255,255,255,0.8); }
+    .checklist-dark li::before { color: #60a5fa; }
+
+    .stat-big { font-size: 48px; font-weight: 800; color: var(--blue-mid); line-height: 1; }
+
+    /* Architecture diagram */
+    .arch-stack { display: flex; flex-direction: column; gap: 0; border-radius: 10px; overflow: hidden; border: 1px solid rgba(59,130,246,0.3); }
+    .arch-layer { padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
+    .arch-layer-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); width: 100px; flex-shrink: 0; }
+    .arch-layer-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .arch-chip { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; padding: 4px 10px; font-size: 11px; color: rgba(255,255,255,0.85); font-weight: 600; }
+
+    /* Process stepper */
+    .step-row { display: flex; gap: 0; }
+    .step-item { flex: 1; text-align: center; position: relative; }
+    .step-num { width: 48px; height: 48px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; position: relative; z-index: 1; }
+    .step-connector { position: absolute; top: 24px; left: 50%; right: -50%; height: 2px; background: var(--blue-light); z-index: 0; }
+    .step-item:last-child .step-connector { display: none; }
+
+    /* Pain point card */
+    .pain-card { background: #fff; border: 1px solid var(--border); border-left: 4px solid #ef4444; border-radius: 8px; padding: 20px 24px; }
+    .fix-card  { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--blue-mid); border-radius: 8px; padding: 20px 24px; }
+
+    /* Metric bar */
+    .metric-bar { background: var(--navy-mid); }
+    .metric-item { text-align: center; padding: 24px 16px; }
+    .metric-num { font-size: 36px; font-weight: 800; color: #60a5fa; }
+    .metric-label { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+<div class="page-meta">Wireframe · Decision Foundry · Data Foundation — Service Page · v1.0 · 2026-02-19</div>
+
+<!-- 01 NAV -->
+<section class="s-nav relative">
+  <div class="wf-label">01 · Navigation (shared component)</div>
+  <div class="container py-xs">
+    <div class="flex-between">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="wf-img" style="width:36px;height:36px;border-radius:6px;"></div>
+        <span style="font-size:18px; font-weight:800; color:var(--navy);">Decision Foundry</span>
+      </div>
+      <nav style="display:flex; align-items:center; gap:32px;">
+        <span class="nav-link" style="color:var(--accent); border-bottom:2px solid var(--accent); padding-bottom:2px;">Services ▾</span>
+        <span class="nav-link">AI Agents ▾</span>
+        <span class="nav-link">Industries ▾</span>
+        <span class="nav-link">Case Studies</span>
+        <span class="nav-link">Resources ▾</span>
+        <span class="nav-link">About</span>
+      </nav>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <span class="nav-link" style="color:var(--accent);">+1 646 396 0346</span>
+        <a class="btn btn-primary btn-sm">Book a Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 BREADCRUMB -->
+<section class="s-breadcrumb relative py-xs">
+  <span class="wf-label">02 · BREADCRUMB</span>
+  <div class="container">
+    <p class="t-xs" style="color:rgba(255,255,255,0.5);">Home &rsaquo; Services &rsaquo; <span style="color:#fff;font-weight:600;">Data Foundation</span></p>
+  </div>
+</section>
+
+<!-- 03 HERO -->
+<section class="s-hero relative py-lg">
+  <span class="wf-label">03 · HERO + ARCHITECTURE MOCKUP</span>
+  <div class="container">
+    <div class="grid-2" style="align-items:center; gap:56px;">
+      <div>
+        <p class="t-eyebrow" style="color:#60a5fa;">🏗️ DATA FOUNDATION</p>
+        <h1 class="t-h1 text-white mb-16">Build the Data Infrastructure Everything Else Runs On</h1>
+        <p class="t-body text-light mb-24">Bad data architecture doesn't just slow you down — it silently kills every analytics initiative, AI project, and business decision downstream. We design and build the foundation right, the first time.</p>
+        <div class="flex-wrap mb-24">
+          <span class="badge badge-blue">Campaign Taxonomy</span>
+          <span class="badge badge-blue">Data Architecture</span>
+          <span class="badge badge-blue">Governance &amp; Security</span>
+          <span class="badge badge-blue">Tech Stack Advisory</span>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-blue">Get a Free Architecture Review</a>
+          <a class="btn btn-secondary">Talk to an Expert</a>
+        </div>
+        <div class="wf-note mt-16">↳ "Architecture Review" → contact form pre-filled with "Data Foundation". CTA 2 → Calendly.</div>
+      </div>
+      <!-- Right: Architecture Layer Diagram -->
+      <div>
+        <div style="background:#0d1542; border:1px solid rgba(59,130,246,0.3); border-radius:14px; padding:24px;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:16px;">Modern Data Stack — Reference Architecture</div>
+          <div class="arch-stack">
+            <div class="arch-layer" style="background:rgba(239,68,68,0.15);">
+              <span class="arch-layer-label">Sources</span>
+              <div class="arch-layer-chips">
+                <span class="arch-chip">CRM</span><span class="arch-chip">ERP</span><span class="arch-chip">Web/App</span><span class="arch-chip">Paid Media</span><span class="arch-chip">IoT</span>
+              </div>
+            </div>
+            <div style="height:1px; background:rgba(59,130,246,0.2);"></div>
+            <div class="arch-layer" style="background:rgba(59,130,246,0.12);">
+              <span class="arch-layer-label">Ingestion</span>
+              <div class="arch-layer-chips">
+                <span class="arch-chip">Fivetran</span><span class="arch-chip">Airbyte</span><span class="arch-chip">Kafka</span>
+              </div>
+            </div>
+            <div style="height:1px; background:rgba(59,130,246,0.2);"></div>
+            <div class="arch-layer" style="background:rgba(59,130,246,0.18);">
+              <span class="arch-layer-label">Storage</span>
+              <div class="arch-layer-chips">
+                <span class="arch-chip">Snowflake</span><span class="arch-chip">Databricks</span><span class="arch-chip">BigQuery</span>
+              </div>
+            </div>
+            <div style="height:1px; background:rgba(59,130,246,0.2);"></div>
+            <div class="arch-layer" style="background:rgba(59,130,246,0.22);">
+              <span class="arch-layer-label">Transform</span>
+              <div class="arch-layer-chips">
+                <span class="arch-chip">dbt</span><span class="arch-chip">Spark</span><span class="arch-chip">Airflow</span>
+              </div>
+            </div>
+            <div style="height:1px; background:rgba(59,130,246,0.2);"></div>
+            <div class="arch-layer" style="background:rgba(16,185,129,0.15);">
+              <span class="arch-layer-label">Consume</span>
+              <div class="arch-layer-chips">
+                <span class="arch-chip">BI Tools</span><span class="arch-chip">AI/ML</span><span class="arch-chip">Salesforce</span>
+              </div>
+            </div>
+          </div>
+          <div class="wf-note mt-12">↳ Interactive in final — hover layer to highlight DF's role at each layer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 TRUST METRICS -->
+<section class="metric-bar relative">
+  <span class="wf-label">04 · TRUST METRICS</span>
+  <div class="container">
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); border-left:1px solid rgba(255,255,255,0.08);">
+      <div class="metric-item" style="border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">700+</div>
+        <div class="metric-label">Projects Delivered</div>
+      </div>
+      <div class="metric-item" style="border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">20+</div>
+        <div class="metric-label">Years Experience</div>
+      </div>
+      <div class="metric-item" style="border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">15+</div>
+        <div class="metric-label">Tech Partnerships</div>
+      </div>
+      <div class="metric-item" style="border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">98%</div>
+        <div class="metric-label">Client Retention</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">4×</div>
+        <div class="metric-label">Faster Time-to-Insight</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PROBLEM STATEMENT -->
+<section class="s-problem relative py-md">
+  <span class="wf-label">05 · THE PROBLEM — WHY BAD FOUNDATIONS FAIL</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">The core challenge</p>
+      <h2 class="t-h2">Most Data Problems Are Foundation Problems</h2>
+      <p class="t-body text-muted mt-12">Dashboards that don't trust each other. AI models trained on dirty data. Reports that take days to produce. Nearly every downstream data failure traces back to the same root cause: a weak foundation.</p>
+    </div>
+    <div class="grid-3">
+      <div class="pain-card">
+        <div style="font-size:24px; margin-bottom:12px;">🔴</div>
+        <h3 class="t-h4 mb-8">No Single Source of Truth</h3>
+        <p class="t-sm text-muted">Sales, marketing, and finance all pull different numbers from different systems. Nobody trusts the data — so nobody uses it.</p>
+      </div>
+      <div class="pain-card">
+        <div style="font-size:24px; margin-bottom:12px;">🔴</div>
+        <h3 class="t-h4 mb-8">Ungoverned Tag Sprawl</h3>
+        <p class="t-sm text-muted">Hundreds of tracking tags with no naming convention, no ownership, no auditing. Campaigns can't be measured, attribution breaks, compliance risk grows.</p>
+      </div>
+      <div class="pain-card">
+        <div style="font-size:24px; margin-bottom:12px;">🔴</div>
+        <h3 class="t-h4 mb-8">Tech Stack Lock-In</h3>
+        <p class="t-sm text-muted">Tools acquired over time that don't talk to each other. Vendor lock-in that makes migration painful. Costs ballooning as data volume grows.</p>
+      </div>
+    </div>
+    <div class="wf-note mt-24 text-center" style="text-align:center;">↳ Red border = pain state. Final version: toggle to show "With Data Foundation" green state.</div>
+  </div>
+</section>
+
+<!-- 06 CORE SERVICES -->
+<section class="s-services relative py-md">
+  <span class="wf-label">06 · CORE SERVICES — 4 PILLARS</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">What we deliver</p>
+      <h2 class="t-h2">Four Pillars of a Solid Data Foundation</h2>
+    </div>
+    <div class="grid-2" style="gap:24px;">
+
+      <!-- Campaign Taxonomy -->
+      <div class="card">
+        <div style="display:flex; gap:16px; align-items:flex-start;">
+          <div class="icon icon-blue icon-sm" style="margin-bottom:0; flex-shrink:0;">🏷️</div>
+          <div>
+            <h3 class="t-h4 mb-8">Campaign Taxonomy &amp; Tag Implementation</h3>
+            <p class="t-sm text-muted mb-16">A consistent naming convention and tagging structure across every channel — so your data means the same thing everywhere, forever.</p>
+            <ul class="checklist">
+              <li>UTM parameter framework design</li>
+              <li>Cross-channel taxonomy governance</li>
+              <li>Google Tag Manager / Tealium implementation</li>
+              <li>Tag audit &amp; remediation</li>
+              <li>Training &amp; documentation for marketing teams</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Architecture -->
+      <div class="card">
+        <div style="display:flex; gap:16px; align-items:flex-start;">
+          <div class="icon icon-blue icon-sm" style="margin-bottom:0; flex-shrink:0;">🏗️</div>
+          <div>
+            <h3 class="t-h4 mb-8">Data Architecture Design</h3>
+            <p class="t-sm text-muted mb-16">End-to-end architecture that handles your current scale — and your next 5 years. Cloud-native, modular, and built for change.</p>
+            <ul class="checklist">
+              <li>Data warehouse / lakehouse design (Snowflake, Databricks, BigQuery)</li>
+              <li>Medallion architecture (Bronze / Silver / Gold)</li>
+              <li>Data modelling &amp; schema design</li>
+              <li>Streaming vs. batch strategy</li>
+              <li>Disaster recovery &amp; high-availability planning</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security & Governance -->
+      <div class="card">
+        <div style="display:flex; gap:16px; align-items:flex-start;">
+          <div class="icon icon-blue icon-sm" style="margin-bottom:0; flex-shrink:0;">🛡️</div>
+          <div>
+            <h3 class="t-h4 mb-8">Security &amp; Governance</h3>
+            <p class="t-sm text-muted mb-16">Data you can trust — and defend. Governance frameworks, access controls, and compliance postures that meet enterprise and regulatory requirements.</p>
+            <ul class="checklist">
+              <li>Data classification &amp; ownership framework</li>
+              <li>Role-based access control (RBAC) design</li>
+              <li>PII / GDPR / CCPA compliance architecture</li>
+              <li>Data quality monitoring &amp; alerting</li>
+              <li>Audit logging &amp; lineage tracking</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Stack Consulting -->
+      <div class="card">
+        <div style="display:flex; gap:16px; align-items:flex-start;">
+          <div class="icon icon-blue icon-sm" style="margin-bottom:0; flex-shrink:0;">⚙️</div>
+          <div>
+            <h3 class="t-h4 mb-8">Tech Stack Consulting</h3>
+            <p class="t-sm text-muted mb-16">Vendor-neutral advice on the right tools for your maturity level, budget, and growth trajectory — before you commit to multi-year contracts.</p>
+            <ul class="checklist">
+              <li>Current state assessment &amp; gap analysis</li>
+              <li>Build vs. buy vs. integrate analysis</li>
+              <li>Vendor evaluation &amp; RFP support</li>
+              <li>Total cost of ownership modelling</li>
+              <li>Migration roadmap &amp; risk assessment</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 07 TECH STACK -->
+<section class="s-stack relative py-md">
+  <span class="wf-label">07 · TECHNOLOGY PARTNERSHIPS</span>
+  <div class="container">
+    <div class="section-header" style="margin-bottom:40px;">
+      <p class="t-eyebrow">Our toolkit</p>
+      <h2 class="t-h2">Best-in-Class Technologies, Expertly Integrated</h2>
+      <p class="t-body text-muted mt-12">We are vendor-certified across the full modern data stack — and we'll recommend the right tools for your situation, not the ones we're incentivised to sell.</p>
+    </div>
+    <div style="margin-bottom:32px;">
+      <p class="t-xs text-muted mb-16" style="font-weight:700; letter-spacing:1px; text-transform:uppercase;">Data Warehouse &amp; Lakehouse</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <div class="logo-pill">Snowflake</div>
+        <div class="logo-pill">Databricks</div>
+        <div class="logo-pill">BigQuery</div>
+        <div class="logo-pill">Redshift</div>
+        <div class="logo-pill">Azure Synapse</div>
+      </div>
+    </div>
+    <div style="margin-bottom:32px;">
+      <p class="t-xs text-muted mb-16" style="font-weight:700; letter-spacing:1px; text-transform:uppercase;">Ingestion &amp; Integration</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <div class="logo-pill">Fivetran</div>
+        <div class="logo-pill">Airbyte</div>
+        <div class="logo-pill">Talend</div>
+        <div class="logo-pill">Kafka</div>
+        <div class="logo-pill">Informatica</div>
+      </div>
+    </div>
+    <div style="margin-bottom:32px;">
+      <p class="t-xs text-muted mb-16" style="font-weight:700; letter-spacing:1px; text-transform:uppercase;">Transformation &amp; Orchestration</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <div class="logo-pill">dbt</div>
+        <div class="logo-pill">Apache Airflow</div>
+        <div class="logo-pill">Prefect</div>
+        <div class="logo-pill">Apache Spark</div>
+      </div>
+    </div>
+    <div>
+      <p class="t-xs text-muted mb-16" style="font-weight:700; letter-spacing:1px; text-transform:uppercase;">Tag Management &amp; Governance</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <div class="logo-pill">Google Tag Manager</div>
+        <div class="logo-pill">Tealium</div>
+        <div class="logo-pill">OneTrust</div>
+        <div class="logo-pill">Collibra</div>
+        <div class="logo-pill">Alation</div>
+      </div>
+    </div>
+    <div class="wf-note mt-24">↳ Final: use actual partner logos (SVG). Show certification badges where applicable.</div>
+  </div>
+</section>
+
+<!-- 08 OUR PROCESS -->
+<section class="s-process relative py-md">
+  <span class="wf-label">08 · ENGAGEMENT PROCESS — 5 STEPS</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">How we work</p>
+      <h2 class="t-h2">From Audit to Production in Weeks, Not Months</h2>
+    </div>
+    <div class="step-row mb-48">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-connector"></div>
+        <h4 class="t-h4 mb-8">Discovery &amp; Audit</h4>
+        <p class="t-sm text-muted">Inventory your current stack, data flows, tags, and pain points. No assumptions — we look at everything.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-connector"></div>
+        <h4 class="t-h4 mb-8">Architecture Blueprint</h4>
+        <p class="t-sm text-muted">Design the target state — taxonomy framework, data model, stack recommendations, and governance structure.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-connector"></div>
+        <h4 class="t-h4 mb-8">Build &amp; Implement</h4>
+        <p class="t-sm text-muted">Stand up the infrastructure, implement tagging, configure pipelines, and enforce governance rules.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-connector"></div>
+        <h4 class="t-h4 mb-8">Validate &amp; Test</h4>
+        <p class="t-sm text-muted">Data quality checks, end-to-end testing, compliance validation, and load testing before go-live.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <h4 class="t-h4 mb-8">Handover &amp; Enable</h4>
+        <p class="t-sm text-muted">Full documentation, team training, runbooks, and optional managed services for ongoing governance.</p>
+      </div>
+    </div>
+    <div class="card-blue text-center" style="padding:28px;">
+      <p class="t-sm" style="color:var(--blue);">Typical engagement: <strong>8–14 weeks</strong> from kickoff to production. Managed services available for ongoing data quality monitoring.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 CASE STUDY -->
+<section class="s-case relative py-md">
+  <span class="wf-label">09 · CASE STUDY CALLOUT</span>
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;">
+      <div>
+        <span class="badge badge-blue mb-16" style="display:inline-block;">Case Study</span>
+        <h2 class="t-h2 text-white mb-16">Global Retailer Cuts Report Build Time by 80%</h2>
+        <p class="t-sm text-light mb-24">A Fortune 500 retailer came to us with 14 siloed data systems, 600+ unaudited tags, and reports that took 3 days to produce. We designed a unified data architecture on Snowflake + dbt, standardised their taxonomy, and delivered a governance framework their legal and compliance teams could actually enforce.</p>
+        <div class="grid-2" style="gap:20px; margin-bottom:28px;">
+          <div>
+            <div class="stat-big" style="color:#60a5fa;">80%</div>
+            <p class="t-sm text-light mt-8">Reduction in report build time</p>
+          </div>
+          <div>
+            <div class="stat-big" style="color:#60a5fa;">14→1</div>
+            <p class="t-sm text-light mt-8">Data systems consolidated</p>
+          </div>
+          <div>
+            <div class="stat-big" style="color:#60a5fa;">600+</div>
+            <p class="t-sm text-light mt-8">Tags audited &amp; remediated</p>
+          </div>
+          <div>
+            <div class="stat-big" style="color:#60a5fa;">100%</div>
+            <p class="t-sm text-light mt-8">GDPR compliance achieved</p>
+          </div>
+        </div>
+        <a class="btn btn-blue btn-sm">Read Full Case Study →</a>
+        <div class="wf-note mt-12">↳ Link to detailed case study page. Logo of client shown if permission granted.</div>
+      </div>
+      <div>
+        <div class="wf-img" style="height:320px; border-radius:12px;">Before / After Architecture Diagram<br><span style="font-size:10px;">(14 disconnected sources → unified Snowflake warehouse)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 OUTCOMES -->
+<section class="s-outcomes relative py-md">
+  <span class="wf-label">10 · OUTCOMES &amp; PROOF POINTS</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">What to expect</p>
+      <h2 class="t-h2">The Business Impact of Getting the Foundation Right</h2>
+    </div>
+    <div class="grid-4">
+      <div class="card text-center">
+        <div style="font-size:40px; font-weight:800; color:var(--blue-mid); line-height:1; margin-bottom:8px;">4×</div>
+        <p class="t-sm text-muted">Faster time-to-insight for analytics teams</p>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:40px; font-weight:800; color:var(--blue-mid); line-height:1; margin-bottom:8px;">60%</div>
+        <p class="t-sm text-muted">Average reduction in data engineering overhead</p>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:40px; font-weight:800; color:var(--blue-mid); line-height:1; margin-bottom:8px;">100%</div>
+        <p class="t-sm text-muted">Audit-ready data lineage for compliance teams</p>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:40px; font-weight:800; color:var(--blue-mid); line-height:1; margin-bottom:8px;">30%</div>
+        <p class="t-sm text-muted">Average reduction in cloud data warehouse costs</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 RELATED SERVICES -->
+<section class="s-related relative py-md">
+  <span class="wf-label">11 · RELATED SERVICES</span>
+  <div class="container">
+    <div class="section-header" style="margin-bottom:36px;">
+      <p class="t-eyebrow">What comes next</p>
+      <h2 class="t-h2">The Foundation Is Just the Start</h2>
+    </div>
+    <div class="grid-3">
+      <a href="data-unification.html" class="card" style="text-decoration:none; display:block;">
+        <div class="icon icon-sm" style="background:#ede9fe; margin-bottom:12px;">🔀</div>
+        <h3 class="t-h4 mb-8">Data Unification</h3>
+        <p class="t-sm text-muted">With your foundation in place, unify data across all systems into a single source of truth — breaking silos and enabling cross-channel analytics.</p>
+        <p class="t-sm mt-12" style="color:var(--blue-mid); font-weight:700;">Explore →</p>
+      </a>
+      <a href="data-activation.html" class="card" style="text-decoration:none; display:block;">
+        <div class="icon icon-sm" style="background:#d1fae5; margin-bottom:12px;">⚡</div>
+        <h3 class="t-h4 mb-8">Data Activation</h3>
+        <p class="t-sm text-muted">Turn unified data into revenue — powering dashboards, AI models, personalisation engines, and marketing measurement.</p>
+        <p class="t-sm mt-12" style="color:var(--blue-mid); font-weight:700;">Explore →</p>
+      </a>
+      <a href="salesforce-services.html" class="card" style="text-decoration:none; display:block;">
+        <div class="icon icon-sm" style="background:#dbeafe; margin-bottom:12px;">☁️</div>
+        <h3 class="t-h4 mb-8">Salesforce Data Cloud</h3>
+        <p class="t-sm text-muted">If Salesforce is your CRM, Data Cloud + Agentforce is the natural extension of your data foundation into a real-time CDP and AI action layer.</p>
+        <p class="t-sm mt-12" style="color:var(--blue-mid); font-weight:700;">Explore →</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 12 CTA BAND -->
+<section class="s-cta relative py-md">
+  <span class="wf-label">12 · CTA BAND</span>
+  <div class="container text-center">
+    <h2 class="t-h2 text-white mb-16">Ready to Build a Foundation You Can Trust?</h2>
+    <p class="t-body text-white mb-32" style="opacity:0.85; max-width:560px; margin-left:auto; margin-right:auto;">Start with a free 60-minute Data Architecture Review. We'll assess your current state, identify the biggest gaps, and give you a prioritised action plan — no obligation.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a class="btn" style="background:#fff; color:var(--blue); font-weight:800;">Book a Free Architecture Review</a>
+      <a class="btn btn-secondary">Download Our Data Foundation Checklist</a>
+    </div>
+    <div class="wf-note mt-24" style="display:inline-block;">↳ Free · 60 min · Remote or on-site. "Download" triggers email capture + PDF send.</div>
+  </div>
+</section>
+
+<!-- 13 FOOTER -->
+<section class="s-footer relative">
+  <div class="wf-label">13 · Footer (shared component)</div>
+  <div class="container" style="padding-top:56px; padding-bottom:40px;">
+    <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr; gap:40px; margin-bottom:48px;">
+      <div>
+        <div style="font-size:18px; font-weight:800; color:#fff; margin-bottom:12px;">Decision Foundry</div>
+        <p class="t-sm" style="color:rgba(255,255,255,0.5); max-width:280px; margin-bottom:20px;">AI-native data intelligence for enterprises that can't afford to wait.</p>
+      </div>
+      <div>
+        <div class="t-xs" style="color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Services</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+          <li class="t-sm" style="color:#60a5fa; font-weight:700;"><a href="data-foundation.html" style="color:#60a5fa; text-decoration:none;">Data Foundation ●</a></li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);"><a href="data-unification.html" style="color:rgba(255,255,255,0.6); text-decoration:none;">Data Unification</a></li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);"><a href="data-activation.html" style="color:rgba(255,255,255,0.6); text-decoration:none;">Data Activation</a></li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);"><a href="salesforce-services.html" style="color:rgba(255,255,255,0.6);text-decoration:none;">Salesforce Services</a></li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.45);font-size:12px;"><a href="salesforce-sales-service-cloud.html" style="color:rgba(255,255,255,0.45);text-decoration:none;">→ Sales &amp; Service Cloud</a></li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.45);font-size:12px;"><a href="salesforce-marketing-cloud.html" style="color:rgba(255,255,255,0.45);text-decoration:none;">→ Marketing Cloud</a></li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.45);font-size:12px;"><a href="salesforce-data-cloud.html" style="color:rgba(255,255,255,0.45);text-decoration:none;">→ Data Cloud &amp; Agentforce</a></li>
+          <li class="t-sm" style="color:var(--accent);"><a href="ai-strategy-consulting.html" style="color:var(--accent);text-decoration:none;">AI Strategy Consulting ✦</a></li>
+          <li class="t-sm" style="color:var(--accent);"><a href="agentic-workflow.html" style="color:var(--accent);text-decoration:none;">Agentic Workflow Design ✦</a></li>
+          <li class="t-sm" style="color:var(--accent);"><a href="decision-intelligence.html" style="color:var(--accent);text-decoration:none;">Decision Intelligence ✦</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="t-xs" style="color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Company</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">About Us</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Leadership</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Case Studies</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Careers</li>
+        </ul>
+      </div>
+      <div>
+        <div class="t-xs" style="color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Resources</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Blog</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Webinars</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Podcasts</li>
+        </ul>
+      </div>
+      <div>
+        <div class="t-xs" style="color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px;">Contact</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">New York</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Ontario</li>
+          <li class="t-sm" style="color:rgba(255,255,255,0.6);">Bangalore</li>
+          <li class="t-sm" style="color:var(--accent); margin-top:8px;">sales@decisionfoundry.com</li>
+        </ul>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:24px; display:flex; justify-content:space-between; align-items:center;">
+      <span class="t-xs" style="color:rgba(255,255,255,0.35);">© 2026 Decision Foundry. All rights reserved.</span>
+      <div style="display:flex; gap:24px;">
+        <span class="t-xs" style="color:rgba(255,255,255,0.35);">Privacy Policy</span>
+        <span class="t-xs" style="color:rgba(255,255,255,0.35);">Terms of Service</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="background:#f0f4ff; border-top:3px solid #4da6ff; padding:24px 32px; font-size:13px; color:#333;">
+  <strong>Wireframe Section Index:</strong>
+  01 Nav · 02 Breadcrumb · 03 Hero + Architecture Mockup · 04 Trust Metrics · 05 Problem Statement · 06 Core Services (4) · 07 Tech Stack · 08 Engagement Process · 09 Case Study · 10 Outcomes · 11 Related Services · 12 CTA · 13 Footer
+  <br><br>
+  <strong>Navigation:</strong>
+  <a href="homepage.html" style="color:#4da6ff;">← Homepage</a> ·
+  <a href="data-unification.html" style="color:#4da6ff;">Data Unification →</a> ·
+  <a href="data-activation.html" style="color:#4da6ff;">Data Activation</a>
+</div>
+
+</body>
+</html>
