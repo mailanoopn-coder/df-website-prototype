@@ -175,7 +175,7 @@
     .nav-item .dropdown {
       display: none;
       position: absolute;
-      top: calc(100% + 12px);
+      top: 100%;
       left: 50%;
       transform: translateX(-50%);
       background: #fff;
@@ -183,8 +183,18 @@
       border-radius: 10px;
       box-shadow: 0 12px 40px rgba(0,0,0,0.12);
       padding: 16px;
+      padding-top: 24px;
       min-width: 560px;
       z-index: 200;
+    }
+    /* Transparent bridge fills the gap so the mouse stays within hover area */
+    .nav-item .dropdown::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: 0;
+      right: 0;
+      height: 12px;
     }
     .nav-item:hover .dropdown { display: block; }
     .dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
