@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe — MIX-IQ — Decision Foundry AI Agent</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #eaeaea; color: #333; }
+    .wf-label { position: absolute; top: 10px; left: 10px; background: #555; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 2px; letter-spacing: 1px; text-transform: uppercase; pointer-events: none; z-index: 10; }
+    .wf-note { display: block; background: #fff8dc; border: 1px solid #f0c040; color: #7a5c00; font-size: 10px; padding: 5px 10px; border-radius: 3px; margin-top: 8px; }
+    .wf-img { background: #d4d4d4; border: 2px dashed #bbb; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px; font-style: italic; text-align: center; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .text-center { text-align: center; }
+    .relative { position: relative; }
+    :root {
+      --navy: #1b1f3a; --navy-mid: #252a4a;
+      --accent: #10b981; --accent-light: #d1fae5; --accent-mid: #059669;
+      --purple: #7c5cfc; --purple-light: #ede9fe;
+      --light-bg: #f7f8fc; --border: #e0e3ec; --muted: #6b7280;
+    }
+    .t-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-mid); margin-bottom: 10px; }
+    .t-h1 { font-size: 52px; font-weight: 800; line-height: 1.1; }
+    .t-h2 { font-size: 36px; font-weight: 700; line-height: 1.25; }
+    .t-h3 { font-size: 22px; font-weight: 700; }
+    .t-h4 { font-size: 16px; font-weight: 700; }
+    .t-body { font-size: 16px; line-height: 1.65; }
+    .t-sm { font-size: 14px; line-height: 1.6; }
+    .t-xs { font-size: 12px; }
+    .text-white { color: #fff; }
+    .text-light { color: rgba(255,255,255,0.75); }
+    .text-muted { color: var(--muted); }
+    .py-xs { padding-top: 20px; padding-bottom: 20px; }
+    .py-md { padding-top: 64px; padding-bottom: 64px; }
+    .py-lg { padding-top: 96px; padding-bottom: 96px; }
+    .mt-8 { margin-top: 8px; } .mt-12 { margin-top: 12px; } .mt-16 { margin-top: 16px; }
+    .mb-8 { margin-bottom: 8px; } .mb-12 { margin-bottom: 12px; } .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; } .mb-32 { margin-bottom: 32px; } .mb-48 { margin-bottom: 48px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; font-size: 15px; font-weight: 700; border-radius: 6px; cursor: pointer; border: none; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: transparent; border: 2px solid rgba(255,255,255,0.4); color: #fff; }
+    .btn-sm { padding: 9px 18px; font-size: 13px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 28px; }
+    .card-dark { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 28px; }
+    .card-accent { background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.2); border-radius: 10px; padding: 24px; }
+    .icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; }
+    .icon-accent { background: var(--accent-light); }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; }
+    .badge-accent { background: var(--accent-light); color: var(--accent-mid); }
+    .badge-purple { background: var(--purple-light); color: #6d28d9; }
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto 56px; }
+    .divider { height: 1px; background: var(--border); }
+    .quote-bar { border-left: 4px solid var(--accent); padding-left: 20px; }
+    section { position: relative; }
+    .s-nav { background: #fff; box-shadow: 0 1px 0 var(--border); position: sticky; top: 0; z-index: 100; }
+    .s-breadcrumb { background: var(--navy-mid); }
+    .s-hero { background: linear-gradient(135deg, #0f172a 0%, #064e3b 60%, #1b1f3a 100%); }
+    .s-gap { background: var(--light-bg); }
+    .s-features { background: #fff; }
+    .s-how { background: var(--light-bg); }
+    .s-usecases { background: #fff; }
+    .s-results { background: var(--navy-mid); }
+    .s-related { background: #fff; }
+    .s-cta { background: var(--accent-mid); }
+    .s-footer { background: #111827; }
+    .page-meta { background: #2a2f52; color: rgba(255,255,255,0.5); font-size: 11px; text-align: center; padding: 6px; letter-spacing: 1px; text-transform: uppercase; }
+    .nav-link { font-size: 14px; font-weight: 600; color: #333; text-decoration: none; cursor: pointer; }
+    .checklist { list-style: none; }
+    .checklist li { padding: 6px 0; padding-left: 24px; position: relative; font-size: 14px; }
+    .checklist li::before { content: '✓'; position: absolute; left: 0; color: var(--accent-mid); font-weight: bold; }
+    .agent-panel { background: #0f1629; border: 1px solid rgba(16,185,129,0.2); border-radius: 14px; padding: 20px; }
+    .metric-bar { background: var(--navy-mid); }
+    .metric-num { font-size: 36px; font-weight: 800; color: #6ee7b7; }
+    .metric-label { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+    .step-row { display: flex; gap: 0; }
+    .step-item { flex: 1; text-align: center; position: relative; }
+    .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; position: relative; z-index: 1; }
+    .step-connector { position: absolute; top: 22px; left: 50%; right: -50%; height: 2px; background: var(--accent-light); z-index: 0; }
+    .step-item:last-child .step-connector { display: none; }
+    .mmm-bar { height: 12px; border-radius: 6px; margin-bottom: 8px; }
+    .channel-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .channel-label { font-size: 11px; color: rgba(255,255,255,0.6); width: 80px; flex-shrink: 0; }
+    .channel-bar-wrap { flex: 1; background: rgba(255,255,255,0.06); border-radius: 4px; height: 10px; overflow:hidden; }
+    .channel-bar { height: 100%; border-radius: 4px; }
+    .channel-val { font-size: 11px; color: rgba(255,255,255,0.7); width: 40px; text-align:right; flex-shrink:0; }
+    .rec-tag { display:inline-flex; align-items:center; gap:4px; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); border-radius:4px; padding:3px 8px; font-size:10px; color:#6ee7b7; margin-top:4px; }
+  </style>
+</head>
+<body>
+
+<div class="page-meta">Wireframe · Decision Foundry · MIX-IQ — AI Agent Page · v1.0 · 2026-02-21</div>
+
+<!-- 01 NAV -->
+<section class="s-nav relative">
+  <div class="wf-label">01 · Navigation</div>
+  <div class="container py-xs">
+    <div class="flex-between">
+      <a href="homepage.html" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+        <div class="wf-img" style="width:36px;height:36px;border-radius:6px;"></div>
+        <span style="font-size:18px; font-weight:800; color:var(--navy);">Decision Foundry</span>
+      </a>
+      <nav style="display:flex; align-items:center; gap:32px;">
+        <span class="nav-link">Services &#9662;</span>
+        <span class="nav-link" style="color:var(--accent); border-bottom:2px solid var(--accent); padding-bottom:2px;">AI Agents &#9662;</span>
+        <span class="nav-link">Industries &#9662;</span>
+        <span class="nav-link">Case Studies</span>
+        <span class="nav-link">Resources &#9662;</span>
+        <span class="nav-link">About</span>
+      </nav>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <span class="nav-link" style="color:var(--accent);">+1 646 396 0346</span>
+        <a class="btn btn-primary btn-sm">Book a Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 BREADCRUMB -->
+<section class="s-breadcrumb relative py-xs">
+  <span class="wf-label">02 · BREADCRUMB</span>
+  <div class="container">
+    <p class="t-xs" style="color:rgba(255,255,255,0.5);">Home &rsaquo; AI Agents &rsaquo; <span style="color:#fff; font-weight:600;">MIX-IQ</span></p>
+  </div>
+</section>
+
+<!-- 03 HERO -->
+<section class="s-hero relative py-lg">
+  <span class="wf-label">03 · HERO + MMM DASHBOARD MOCKUP</span>
+  <div class="container">
+    <div class="grid-2" style="align-items:center; gap:56px;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); border-radius:20px; padding:6px 14px; margin-bottom:20px;">
+          <span style="font-size:16px;">&#128200;</span>
+          <span style="font-size:11px; font-weight:700; letter-spacing:1px; color:#6ee7b7; text-transform:uppercase;">DF Data Science Agent</span>
+        </div>
+        <h1 class="t-h1 text-white mb-16">MIX-IQ</h1>
+        <p style="font-size:22px; font-weight:600; color:#6ee7b7; margin-bottom:20px; line-height:1.3;">Always-On Marketing Mix Modelling. Not an Annual Study.</p>
+        <p class="t-body text-light mb-24">Traditional MMM takes 3&ndash;6 months and costs $500K+ per study. By the time the results arrive, the media plan has already been locked and the money is spent. MIX-IQ runs continuously &mdash; refreshing your marketing mix model every week, surfacing budget reallocation recommendations in plain language, and connecting directly to your planning tools so insights actually get acted on.</p>
+        <div class="flex-wrap mb-24">
+          <span class="badge badge-accent">Continuous MMM</span>
+          <span class="badge badge-accent">Budget Optimisation</span>
+          <span class="badge badge-accent">Scenario Planning</span>
+          <span class="badge badge-accent">Natural Language Output</span>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-primary">Request a Demo</a>
+          <a class="btn btn-secondary">See a Live MMM Output</a>
+        </div>
+        <div class="wf-note mt-16">&#8627; CTA 1 &rarr; demo request. CTA 2 &rarr; sample MIX-IQ report download or walkthrough.</div>
+      </div>
+      <!-- Right: MMM Dashboard Mockup -->
+      <div class="agent-panel">
+        <div style="font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:16px;">MIX-IQ &mdash; Weekly MMM Output &middot; W7 2026</div>
+
+        <div style="font-size:10px; color:rgba(255,255,255,0.4); margin-bottom:8px; letter-spacing:0.5px; text-transform:uppercase;">Revenue Contribution by Channel</div>
+        <div class="channel-row">
+          <div class="channel-label">Paid Search</div>
+          <div class="channel-bar-wrap"><div class="channel-bar" style="width:72%; background:#6ee7b7;"></div></div>
+          <div class="channel-val">$2.9M</div>
+          <div class="rec-tag">&#8595; Over</div>
+        </div>
+        <div class="channel-row">
+          <div class="channel-label">Paid Social</div>
+          <div class="channel-bar-wrap"><div class="channel-bar" style="width:48%; background:#6ee7b7;"></div></div>
+          <div class="channel-val">$1.9M</div>
+          <div class="rec-tag">&#8595; Over</div>
+        </div>
+        <div class="channel-row">
+          <div class="channel-label">CTV</div>
+          <div class="channel-bar-wrap"><div class="channel-bar" style="width:22%; background:#34d399;"></div></div>
+          <div class="channel-val">$880K</div>
+          <div class="rec-tag" style="color:#fbbf24; border-color:rgba(251,191,36,0.3); background:rgba(251,191,36,0.1);">&#8593; Under</div>
+        </div>
+        <div class="channel-row">
+          <div class="channel-label">Display</div>
+          <div class="channel-bar-wrap"><div class="channel-bar" style="width:15%; background:#10b981;"></div></div>
+          <div class="channel-val">$600K</div>
+          <div class="rec-tag" style="color:#fbbf24; border-color:rgba(251,191,36,0.3); background:rgba(251,191,36,0.1);">&#8593; Under</div>
+        </div>
+        <div class="channel-row">
+          <div class="channel-label">Email</div>
+          <div class="channel-bar-wrap"><div class="channel-bar" style="width:10%; background:#059669;"></div></div>
+          <div class="channel-val">$420K</div>
+          <div class="rec-tag">&#10003; Optimal</div>
+        </div>
+
+        <div style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); border-radius:8px; padding:12px; margin-top:16px;">
+          <div style="font-size:10px; color:#6ee7b7; font-weight:700; margin-bottom:6px; letter-spacing:0.5px; text-transform:uppercase;">&#9889; MIX-IQ RECOMMENDATION</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.85); line-height:1.5;">Reallocate $420K from Paid Search + Social to CTV and Display. Projected ROAS improvement: +0.6&times; based on current diminishing returns curves. Scenario modelled at 95% confidence.</div>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <div style="background:rgba(16,185,129,0.2); border:1px solid rgba(16,185,129,0.3); border-radius:4px; padding:5px 10px; font-size:10px; color:#6ee7b7; cursor:pointer;">Apply to plan &rarr;</div>
+            <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:4px; padding:5px 10px; font-size:10px; color:rgba(255,255,255,0.5); cursor:pointer;">Run scenario &#8599;</div>
+          </div>
+        </div>
+        <div class="wf-note mt-12">&#8627; Model updated weekly &middot; 18-month training window &middot; 95% confidence intervals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 TRUST METRICS -->
+<section class="metric-bar relative">
+  <span class="wf-label">04 · AGENT METRICS</span>
+  <div class="container">
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); border-left:1px solid rgba(255,255,255,0.08);">
+      <div style="text-align:center; padding:24px 16px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">Weekly</div>
+        <div class="metric-label">MMM Refresh Cycle</div>
+      </div>
+      <div style="text-align:center; padding:24px 16px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">40%</div>
+        <div class="metric-label">Avg. Media Efficiency Improvement</div>
+      </div>
+      <div style="text-align:center; padding:24px 16px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">$500K</div>
+        <div class="metric-label">Avg. Traditional MMM Cost Saved</div>
+      </div>
+      <div style="text-align:center; padding:24px 16px; border-right:1px solid rgba(255,255,255,0.08);">
+        <div class="metric-num">95%</div>
+        <div class="metric-label">Model Confidence Intervals</div>
+      </div>
+      <div style="text-align:center; padding:24px 16px;">
+        <div class="metric-num">4 wks</div>
+        <div class="metric-label">Avg. Time to First MMM Output</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 THE PROBLEM -->
+<section class="s-gap relative py-md">
+  <span class="wf-label">05 · THE PROBLEM MIX-IQ SOLVES</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">The problem</p>
+      <h2 class="t-h2">Traditional MMM Is Too Slow, Too Expensive, and Already Stale</h2>
+      <p class="t-body text-muted mt-12">Marketing mix modelling is the gold standard for understanding true channel ROI &mdash; but the traditional approach is broken. By the time a 6-month study is delivered, the media plan has changed three times and the findings are already out of date.</p>
+    </div>
+    <div class="grid-2" style="gap:32px; margin-bottom:32px;">
+      <div style="background:var(--navy); border-radius:12px; padding:32px;">
+        <p class="t-xs mb-16" style="font-weight:700; letter-spacing:1px; text-transform:uppercase; color:rgba(239,68,68,0.8);">TRADITIONAL MMM</p>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <span style="color:rgba(239,68,68,0.8); font-size:18px;">&#10007;</span>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.8); font-weight:600; margin-bottom:4px;">$300K&ndash;$800K per study</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">Enterprise MMM studies from consulting firms or agencies cost a fortune &mdash; and most companies can only afford one per year.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <span style="color:rgba(239,68,68,0.8); font-size:18px;">&#10007;</span>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.8); font-weight:600; margin-bottom:4px;">3&ndash;6 month delivery timeline</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">By the time results arrive, the Q1 budget is spent, Q2 is planned, and the recommendations are too late to action.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <span style="color:rgba(239,68,68,0.8); font-size:18px;">&#10007;</span>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.8); font-weight:600; margin-bottom:4px;">Static output with no scenario planning</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">You get a PDF. You can't model "what if we shift $500K to CTV?" You have to wait another 6 months for a new study.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <span style="color:rgba(239,68,68,0.8); font-size:18px;">&#10007;</span>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.8); font-weight:600; margin-bottom:4px;">Recommendations never reach planning tools</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">The insights stay in the consultant's deck. There's no mechanism to actually change the plan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="background:rgba(16,185,129,0.07); border:1px solid rgba(16,185,129,0.2); border-radius:12px; padding:32px;">
+        <p class="t-xs mb-16" style="font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#6ee7b7;">MIX-IQ &mdash; ALWAYS-ON MMM</p>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <span style="color:#6ee7b7; font-size:18px;">&#10003;</span>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.8); font-weight:600; margin-bottom:4px;">SaaS pricing &mdash; a fraction of traditional cost</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">Continuous cloud-native MMM at a monthly subscription price that eliminates the need for expensive annual studies.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <span style="color:#6ee7b7; font-size:18px;">&#10003;</span>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.8); font-weight:600; margin-bottom:4px;">Live in 4 weeks. Results every week after.</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">First outputs in 4 weeks. Weekly model refresh from that point &mdash; so recommendations are always based on current data.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <span style="color:#6ee7b7; font-size:18px;">&#10003;</span>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.8); font-weight:600; margin-bottom:4px;">Live scenario planning and what-if modelling</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">Model any budget reallocation scenario in seconds. Diminishing returns curves updated weekly. Compare options side-by-side.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <span style="color:#6ee7b7; font-size:18px;">&#10003;</span>
+            <div>
+              <p class="t-sm" style="color:rgba(255,255,255,0.8); font-weight:600; margin-bottom:4px;">Recommendations in plain language, actionable from day one</p>
+              <p class="t-sm" style="color:rgba(255,255,255,0.5);">MIX-IQ outputs plain language recommendations that connect to your planning tools &mdash; "shift $420K from Search to CTV."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 HOW IT WORKS -->
+<section class="s-how relative py-md">
+  <span class="wf-label">06 · HOW MIX-IQ WORKS</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">Under the hood</p>
+      <h2 class="t-h2">Continuous MMM Powered by Bayesian Modelling</h2>
+    </div>
+    <div class="step-row" style="margin-bottom:40px;">
+      <div class="step-item">
+        <div class="step-connector"></div>
+        <div class="step-num">1</div>
+        <h4 class="t-h4 mb-8">Ingest</h4>
+        <p class="t-xs text-muted" style="max-width:140px; margin:0 auto;">Connect media spend, impressions, and revenue data from all channels and platforms</p>
+      </div>
+      <div class="step-item">
+        <div class="step-connector"></div>
+        <div class="step-num">2</div>
+        <h4 class="t-h4 mb-8">Model</h4>
+        <p class="t-xs text-muted" style="max-width:140px; margin:0 auto;">Bayesian regression models attribute revenue to each channel, controlling for seasonality and external factors</p>
+      </div>
+      <div class="step-item">
+        <div class="step-connector"></div>
+        <div class="step-num">3</div>
+        <h4 class="t-h4 mb-8">Optimise</h4>
+        <p class="t-xs text-muted" style="max-width:140px; margin:0 auto;">Diminishing returns curves computed per channel. Budget optimiser finds the highest-ROAS allocation within your constraints</p>
+      </div>
+      <div class="step-item">
+        <div class="step-connector"></div>
+        <div class="step-num">4</div>
+        <h4 class="t-h4 mb-8">Recommend</h4>
+        <p class="t-xs text-muted" style="max-width:140px; margin:0 auto;">Plain language recommendations delivered weekly &mdash; with projected ROAS improvement and confidence intervals</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <h4 class="t-h4 mb-8">Refresh</h4>
+        <p class="t-xs text-muted" style="max-width:140px; margin:0 auto;">Model retrains weekly with new data &mdash; recommendations stay current as market conditions change</p>
+      </div>
+    </div>
+    <div class="wf-note" style="text-align:center; display:inline-block; margin:0 auto; width:100%;">&#8627; Model architecture: Bayesian MMM (PyMC) + Robyn integration + Databricks MLflow for model versioning and governance</div>
+  </div>
+</section>
+
+<!-- 07 FEATURES -->
+<section class="s-features relative py-md">
+  <span class="wf-label">07 · CORE FEATURES</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">What it does</p>
+      <h2 class="t-h2">The Full MMM Toolkit &mdash; Always Current</h2>
+    </div>
+    <div class="grid-3" style="gap:24px;">
+      <div class="card">
+        <div class="icon icon-accent">&#128300;</div>
+        <h3 class="t-h3 mb-8">Continuous Marketing Mix Model</h3>
+        <p class="t-sm text-muted mb-16">Bayesian regression model that quantifies the revenue contribution of every channel &mdash; online and offline &mdash; refreshed weekly with new spend, impression, and outcome data.</p>
+        <ul class="checklist">
+          <li>Weekly model refresh</li>
+          <li>Online + offline channel support</li>
+          <li>Seasonality &amp; adstock modelling</li>
+          <li>External variable controls</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon icon-accent">&#128161;</div>
+        <h3 class="t-h3 mb-8">Budget Optimiser</h3>
+        <p class="t-sm text-muted mb-16">Finds the highest-ROAS budget allocation within your total budget and channel constraints &mdash; using diminishing returns curves to identify exactly where the next marginal dollar should go.</p>
+        <ul class="checklist">
+          <li>Constrained budget optimisation</li>
+          <li>Diminishing returns analysis</li>
+          <li>Channel floor/ceiling constraints</li>
+          <li>Multi-objective optimisation (ROAS, reach, revenue)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon icon-accent">&#127918;</div>
+        <h3 class="t-h3 mb-8">Scenario Planning Tool</h3>
+        <p class="t-sm text-muted mb-16">Model any budget reallocation scenario in seconds. Compare current allocation vs. optimised vs. custom &mdash; with projected outcomes, confidence intervals, and risk assessment for each.</p>
+        <ul class="checklist">
+          <li>Unlimited scenario comparison</li>
+          <li>Side-by-side outcome projections</li>
+          <li>Confidence interval visualisation</li>
+          <li>Export scenarios to planning decks</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon icon-accent">&#128483;&#65039;</div>
+        <h3 class="t-h3 mb-8">Natural Language Recommendations</h3>
+        <p class="t-sm text-muted mb-16">MIX-IQ translates complex model outputs into plain language recommendations that any marketer can understand &mdash; no data science degree required to read and act on the output.</p>
+        <ul class="checklist">
+          <li>Plain language weekly brief</li>
+          <li>Configurable technical depth</li>
+          <li>Slack / email / dashboard delivery</li>
+          <li>Approval workflow for plan changes</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon icon-accent">&#9989;</div>
+        <h3 class="t-h3 mb-8">Incrementality Validation</h3>
+        <p class="t-sm text-muted mb-16">Validate MMM findings with geo holdout experiments and conversion lift studies &mdash; building confidence in recommendations before committing budget changes.</p>
+        <ul class="checklist">
+          <li>Geo holdout experiment design</li>
+          <li>Conversion lift study support</li>
+          <li>MMM vs. MTA reconciliation</li>
+          <li>Experiment results integrated into model</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon icon-accent">&#128279;</div>
+        <h3 class="t-h3 mb-8">Planning Tool Integration</h3>
+        <p class="t-sm text-muted mb-16">Connect MIX-IQ recommendations directly to your media planning tools &mdash; so reallocation recommendations can be actioned without manual re-entry or copying from a PDF.</p>
+        <ul class="checklist">
+          <li>Google Campaign Manager integration</li>
+          <li>Planning spreadsheet export</li>
+          <li>DMP / DSP budget push (via API)</li>
+          <li>Salesforce Marketing Cloud sync</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 USE CASES -->
+<section class="s-usecases relative py-md">
+  <span class="wf-label">08 · USE CASES BY ROLE</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">Who uses it</p>
+      <h2 class="t-h2">From CMO to Media Planner &mdash; Everyone Benefits</h2>
+    </div>
+    <div class="grid-4">
+      <div class="card-accent" style="border-radius:12px; padding:24px;">
+        <div style="font-size:32px; margin-bottom:12px;">&#128084;</div>
+        <h4 class="t-h4 mb-8" style="color:var(--accent-mid);">CMO / VP Marketing</h4>
+        <p class="t-sm text-muted mb-12">Prove media ROI to the CFO with a continuously updated model &mdash; not an annual study that's already out of date.</p>
+        <ul class="checklist" style="font-size:13px;">
+          <li>Board-ready ROAS attribution</li>
+          <li>Budget case with confidence intervals</li>
+          <li>Weekly executive summary</li>
+        </ul>
+      </div>
+      <div class="card-accent" style="border-radius:12px; padding:24px;">
+        <div style="font-size:32px; margin-bottom:12px;">&#128202;</div>
+        <h4 class="t-h4 mb-8" style="color:var(--accent-mid);">Media Planners</h4>
+        <p class="t-sm text-muted mb-12">Plan every quarter with data-driven channel allocation &mdash; not last year's gut feel or the sales rep's pitch.</p>
+        <ul class="checklist" style="font-size:13px;">
+          <li>Weekly allocation recommendations</li>
+          <li>Scenario planning for Q2/Q3</li>
+          <li>Diminishing returns curve access</li>
+        </ul>
+      </div>
+      <div class="card-accent" style="border-radius:12px; padding:24px;">
+        <div style="font-size:32px; margin-bottom:12px;">&#129518;</div>
+        <h4 class="t-h4 mb-8" style="color:var(--accent-mid);">Growth &amp; Performance Teams</h4>
+        <p class="t-sm text-muted mb-12">Understand true incrementality across channels &mdash; not just last-click attribution that over-credits bottom-funnel spend.</p>
+        <ul class="checklist" style="font-size:13px;">
+          <li>True incremental ROAS by channel</li>
+          <li>Holdout experiment design tools</li>
+          <li>MMM vs. platform attribution</li>
+        </ul>
+      </div>
+      <div class="card-accent" style="border-radius:12px; padding:24px;">
+        <div style="font-size:32px; margin-bottom:12px;">&#128188;</div>
+        <h4 class="t-h4 mb-8" style="color:var(--accent-mid);">CFO / Finance</h4>
+        <p class="t-sm text-muted mb-12">Validate marketing spend with an independent, statistically rigorous model &mdash; not self-reported platform numbers.</p>
+        <ul class="checklist" style="font-size:13px;">
+          <li>Independent ROAS validation</li>
+          <li>Budget ROI modelling</li>
+          <li>Confidence-adjusted projections</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 RESULTS -->
+<section class="s-results relative py-md">
+  <span class="wf-label">09 · RESULTS</span>
+  <div class="container">
+    <div class="grid-2" style="align-items:center; gap:64px;">
+      <div>
+        <p class="t-eyebrow" style="color:#6ee7b7;">Proven impact</p>
+        <h2 class="t-h2 text-white mb-24">What Teams Achieve With MIX-IQ</h2>
+        <div class="quote-bar mb-24">
+          <p class="t-body" style="color:rgba(255,255,255,0.8);">"We replaced our annual $400K MMM study with MIX-IQ. The weekly output is more actionable than anything we ever got from a consulting firm &mdash; and the first reallocation recommendation saved us more than the annual subscription in one quarter."</p>
+          <p class="t-xs mt-8" style="color:rgba(255,255,255,0.5);">&mdash; VP of Growth, Fortune 500 Consumer Brand</p>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+          <div class="card-dark" style="text-align:center; padding:20px;">
+            <div style="font-size:36px; font-weight:800; color:#6ee7b7;">40%</div>
+            <p class="t-xs" style="color:rgba(255,255,255,0.5); margin-top:6px;">Avg. media efficiency improvement</p>
+          </div>
+          <div class="card-dark" style="text-align:center; padding:20px;">
+            <div style="font-size:36px; font-weight:800; color:#6ee7b7;">$500K</div>
+            <p class="t-xs" style="color:rgba(255,255,255,0.5); margin-top:6px;">Avg. annual MMM cost saved</p>
+          </div>
+          <div class="card-dark" style="text-align:center; padding:20px;">
+            <div style="font-size:36px; font-weight:800; color:#6ee7b7;">4 wks</div>
+            <p class="t-xs" style="color:rgba(255,255,255,0.5); margin-top:6px;">Time to first MMM output</p>
+          </div>
+          <div class="card-dark" style="text-align:center; padding:20px;">
+            <div style="font-size:36px; font-weight:800; color:#6ee7b7;">Weekly</div>
+            <p class="t-xs" style="color:rgba(255,255,255,0.5); margin-top:6px;">Model refresh &mdash; always current</p>
+          </div>
+        </div>
+      </div>
+      <div class="wf-img" style="height:400px; border-radius:12px; flex-direction:column; gap:8px; font-size:13px;">
+        <span style="font-size:28px;">&#128248;</span>
+        MIX-IQ scenario planner &mdash; budget reallocation interface
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 RELATED -->
+<section class="s-related relative py-md">
+  <span class="wf-label">10 · RELATED AI AGENTS &amp; SERVICES</span>
+  <div class="container">
+    <div class="section-header">
+      <p class="t-eyebrow">Works best with</p>
+      <h2 class="t-h2">MIX-IQ Is Strongest as Part of the Full Agent Stack</h2>
+    </div>
+    <div class="grid-3" style="gap:24px;">
+      <a href="agent-camptag.html" style="text-decoration:none;">
+        <div class="card" style="cursor:pointer;">
+          <div style="font-size:28px; margin-bottom:12px;">&#127991;&#65039;</div>
+          <h4 class="t-h4 mb-8">CampTag</h4>
+          <p class="t-sm text-muted">MIX-IQ models are only as good as the data fed in. CampTag ensures clean, consistently tagged campaign data for accurate MMM inputs.</p>
+          <p style="color:var(--accent-mid); font-size:13px; font-weight:700; margin-top:12px;">Explore CampTag &rarr;</p>
+        </div>
+      </a>
+      <a href="agent-memosight.html" style="text-decoration:none;">
+        <div class="card" style="cursor:pointer;">
+          <div style="font-size:28px; margin-bottom:12px;">&#129504;</div>
+          <h4 class="t-h4 mb-8">MemoSight 2.0</h4>
+          <p class="t-sm text-muted">MemoSight narrates and distributes MIX-IQ's weekly outputs &mdash; turning model results into exec briefings and Slack updates automatically.</p>
+          <p style="color:var(--accent-mid); font-size:13px; font-weight:700; margin-top:12px;">Explore MemoSight &rarr;</p>
+        </div>
+      </a>
+      <a href="media-advertising.html" style="text-decoration:none;">
+        <div class="card" style="cursor:pointer;">
+          <div style="font-size:28px; margin-bottom:12px;">&#128250;</div>
+          <h4 class="t-h4 mb-8">Media &amp; Advertising</h4>
+          <p class="t-sm text-muted">MIX-IQ is a core capability within our Media &amp; Advertising industry practice &mdash; part of the full campaign analytics and attribution stack.</p>
+          <p style="color:var(--accent-mid); font-size:13px; font-weight:700; margin-top:12px;">Explore Media &amp; Advertising &rarr;</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 11 CTA -->
+<section class="s-cta relative py-md">
+  <span class="wf-label">11 · CTA BAND</span>
+  <div class="container text-center">
+    <div style="font-size:48px; margin-bottom:16px;">&#128200;</div>
+    <h2 class="t-h2 text-white mb-16">Stop Guessing Where Your Media Budget Should Go</h2>
+    <p class="t-body mb-32" style="color:rgba(255,255,255,0.8); max-width:520px; margin-left:auto; margin-right:auto;">Book a 30-minute demo and see MIX-IQ run a live scenario against your budget &mdash; showing you exactly how much ROAS you're leaving on the table right now.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a class="btn" style="background:#fff; color:var(--accent-mid);">Request a Live Demo</a>
+      <a class="btn btn-secondary">Download a Sample MMM Report</a>
+    </div>
+  </div>
+</section>
+
+<!-- 12 FOOTER -->
+<section class="s-footer relative py-md">
+  <span class="wf-label">12 · FOOTER</span>
+  <div class="container">
+    <div class="grid-4" style="gap:40px; margin-bottom:48px;">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+          <div class="wf-img" style="width:32px;height:32px;border-radius:6px;"></div>
+          <span style="font-size:16px; font-weight:800; color:#fff;">Decision Foundry</span>
+        </div>
+        <p class="t-xs" style="color:rgba(255,255,255,0.45); line-height:1.7;">Proprietary AI agents built on 20+ years of data and analytics expertise.</p>
+      </div>
+      <div>
+        <p class="t-xs" style="font-weight:700; color:rgba(255,255,255,0.5); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px;">AI Agents</p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a href="agent-memosight.html" class="nav-link" style="color:rgba(255,255,255,0.6); font-size:13px; font-weight:400;">MemoSight 2.0</a>
+          <a href="agent-camptag.html" class="nav-link" style="color:rgba(255,255,255,0.6); font-size:13px; font-weight:400;">CampTag</a>
+          <a href="agent-mix-iq.html" class="nav-link" style="color:#6ee7b7; font-size:13px; font-weight:600;">MIX-IQ</a>
+          <a href="agent-ga-mcp-bot.html" class="nav-link" style="color:rgba(255,255,255,0.6); font-size:13px; font-weight:400;">GA MCP Data Bot</a>
+        </div>
+      </div>
+      <div>
+        <p class="t-xs" style="font-weight:700; color:rgba(255,255,255,0.5); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px;">Services</p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a href="data-activation.html" class="nav-link" style="color:rgba(255,255,255,0.6); font-size:13px; font-weight:400;">Data Activation</a>
+          <a href="media-advertising.html" class="nav-link" style="color:rgba(255,255,255,0.6); font-size:13px; font-weight:400;">Media &amp; Advertising</a>
+          <a href="agentic-workflow.html" class="nav-link" style="color:rgba(255,255,255,0.6); font-size:13px; font-weight:400;">Agentic Workflow Design</a>
+        </div>
+      </div>
+      <div>
+        <p class="t-xs" style="font-weight:700; color:rgba(255,255,255,0.5); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px;">Contact</p>
+        <p class="t-xs" style="color:rgba(255,255,255,0.55); line-height:1.8;">sales@decisionfoundry.com<br>+1 646 396 0346<br>1325 Avenue of the Americas<br>New York, NY 10019</p>
+      </div>
+    </div>
+    <div class="divider" style="background:rgba(255,255,255,0.1); margin-bottom:24px;"></div>
+    <div class="flex-between">
+      <p class="t-xs" style="color:rgba(255,255,255,0.3);">&copy; 2026 Decision Foundry. All rights reserved.</p>
+      <div style="display:flex; gap:16px;">
+        <span class="t-xs" style="color:rgba(255,255,255,0.3);">Privacy Policy</span>
+        <span class="t-xs" style="color:rgba(255,255,255,0.3);">Terms of Service</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
